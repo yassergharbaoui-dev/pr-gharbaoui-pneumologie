@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cabinet de Pneumologie et d'Allergologie — Pr Yasser Gharbaoui | Rabat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#FFFFFF',
+              soft: '#F8FAFC',
+              azure: '#0284C7',
+              azureDark: '#0369A1',
+              orange: '#F97316',
+              amber: '#EAB308',
+              coral: '#EF4444',
+              emerald: '#10B981',
+              whatsapp: '#16A34A',
+              whatsappDark: '#15803D',
+              text: '#0F172A',
+              muted: '#475569',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['"Noto Naskh Arabic"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      line-height: 1.75;
+      font-size: 16.5px;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      line-height: 1.9;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Barre décorative multicolore joviale */
+    .joy-ribbon {
+      background: linear-gradient(90deg, #0284C7 0%, #10B981 28%, #EAB308 55%, #F97316 80%, #EF4444 100%);
+    }
+
+    /* Styles d'impression dédiés aux fiches patients */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-sheet-modal,
+      #printable-sheet-modal * {
+        visibility: visible;
+      }
+      #printable-sheet-modal {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #printable-sheet-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased bg-white text-brand-text selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- Ruban supérieur jovial multicolore -->
+  <div class="h-1.5 w-full joy-ribbon"></div>
+
+  <!-- Barre d'information rapide : Adresse, transfert d'appel & WhatsApp direct -->
+  <div class="bg-brand-soft border-b border-brand-border text-sm text-brand-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-brand-text">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
+          <span data-i18n="top_location">Imm. Saada, Rue Beyrouth, Centre Ville, Rabat</span>
+        </span>
+        <span class="hidden md:inline text-slate-300">•</span>
+        <span class="hidden md:inline text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200" data-i18n="top_no_secretary">
+          RDV direct avec le Pr Gharbaoui via WhatsApp (sans secrétariat)
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+        <a href="https://wa.me/212668112746" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-emerald-800 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>WhatsApp : <span dir="ltr">06 68 11 27 46</span></span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="tel:0537707075" class="font-semibold text-brand-azureDark hover:underline" title="Transfert automatique vers le 06 68 11 27 46">
+          <span dir="ltr">05 37 70 70 75</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête fixe avec identité colorée & bouton de bascule Français | العربية -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-border shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="#accueil" class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-teal-500 to-emerald-500 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m0 0l-4 3m4-3l4 3M8 7c-2.8 0-5 2.5-5 6.5 0 2.5 1.2 4.5 3.5 4.5 1.8 0 2.5-1.5 2.5-4V7zm8 0c2.8 0 5 2.5 5 6.5 0 2.5-1.2 4.5-3.5 4.5-1.8 0-2.5-1.5-2.5-4V7z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <p class="font-extrabold text-base sm:text-lg text-brand-text leading-snug truncate" data-i18n="brand_name">
+            Cabinet de Pneumologie et d'Allergologie
+          </p>
+          <p class="text-xs sm:text-sm font-semibold text-brand-azure truncate" data-i18n="brand_doctor">
+            Pr Yasser Gharbaoui — Rabat
+          </p>
+        </div>
+      </a>
+
+      <!-- Navigation bureau -->
+      <nav class="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-brand-muted" aria-label="Navigation principale">
+        <a href="#plateau-technique" class="hover:text-brand-azure transition py-1" data-i18n="nav_expertise">Plateau Technique</a>
+        <a href="#fiches-patients" class="hover:text-brand-orange transition py-1" data-i18n="nav_sheets">Fiches Info Patients (10)</a>
+        <a href="#rendez-vous" class="hover:text-emerald-600 transition py-1" data-i18n="nav_appointment">RDV WhatsApp &amp; Accès</a>
+      </nav>
+
+      <!-- Sélecteur immédiat Français | العربية -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          onclick="toggleLanguage()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-50 to-amber-50 hover:from-sky-100 hover:to-amber-100 text-brand-text border border-sky-300 font-bold text-sm sm:text-base transition cursor-pointer shadow-2xs"
+          aria-label="Basculer entre Français et Arabe"
+        >
+          <svg class="w-4 h-4 text-brand-azure" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="lang-toggle-label">Français | العربية</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation rapide mobile -->
+    <div class="lg:hidden border-t border-brand-border bg-brand-soft/70 px-3 py-2 flex items-center justify-around text-xs sm:text-sm font-bold">
+      <a href="#plateau-technique" class="text-brand-azure py-1 px-2 rounded-lg" data-i18n="nav_expertise_short">Actes &amp; Soins</a>
+      <a href="#fiches-patients" class="text-brand-orange py-1 px-2 rounded-lg" data-i18n="nav_sheets_short">10 Fiches Patients</a>
+      <a href="#rendez-vous" class="text-emerald-700 py-1 px-2 rounded-lg" data-i18n="nav_appointment_short">RDV WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <!-- TÊTE D'AFFICHE JOVIALE & LUMINEUSE -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-sky-50/90 via-white to-amber-50/70 pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-brand-border">
+      <!-- Touches décoratives douces en arrière-plan -->
+      <div class="pointer-events-none absolute -top-24 -end-24 w-72 h-72 rounded-full bg-amber-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-1/2 -start-24 w-72 h-72 rounded-full bg-sky-200/35 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Colonne Praticien & Parcours -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-amber-300 shadow-2xs text-sm font-bold text-brand-text">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-coral"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-azure"></span>
+            <span data-i18n="hero_badge">Pneumologie • Allergologie • Sommeil — Adultes &amp; Enfants</span>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-brand-text leading-tight tracking-tight" data-i18n="hero_title">
+              Cabinet de Pneumologie et d'Allergologie
+            </h1>
+            <div class="h-1.5 w-28 rounded-full joy-ribbon"></div>
+          </div>
+
+          <!-- Carte d'identité académique du Pr Yasser Gharbaoui -->
+          <div class="bg-white rounded-2xl border-2 border-sky-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-sky-600 via-sky-500 to-teal-500 px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="doctor_name">
+                  Pr Yasser Gharbaoui
+                </p>
+                <p class="text-sm sm:text-base font-medium text-sky-50" data-i18n="doctor_role_1">
+                  Spécialiste des Maladies Respiratoires &amp; Allergologie (Adultes et Enfants)
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wide shadow-2xs" data-i18n="city_badge">
+                Rabat • Centre Ville
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-3">
+              <ul class="space-y-2 text-sm sm:text-base text-brand-text font-medium">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-orange mt-2 shrink-0"></span>
+                  <span data-i18n="doctor_cred_1">Professeur de l'Enseignement Supérieur Assistant</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-azure mt-2 shrink-0"></span>
+                  <span data-i18n="doctor_cred_2">Ex-Médecin Commandant des Hôpitaux Militaires</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-coral mt-2 shrink-0"></span>
+                  <span data-i18n="doctor_cred_3">Ex-Interne de l'Hôpital Hôtel-Dieu – Paris V</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="text-base sm:text-lg text-brand-muted leading-relaxed" data-i18n="hero_intro">
+            Une prise en charge moderne, attentive et humaine des maladies respiratoires et allergiques de l'adulte et de l'enfant, enrichie de 10 fiches pédagogiques complètes en français et en arabe sur les dernières avancées diagnostiques et thérapeutiques.
+          </p>
+
+          <!-- Boutons d'action principaux -->
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-1">
+            <a
+              href="#rendez-vous"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-base shadow-sm transition"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              <span data-i18n="cta_book_wa">Prendre RDV via WhatsApp</span>
+            </a>
+
+            <a
+              href="#fiches-patients"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-base shadow-sm transition"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span data-i18n="cta_sheets">Explorer les 10 Fiches Patients</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne Accès, Téléphones & Transfert d'appel -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Encadré fonctionnement sans secrétariat -->
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-2xs space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <h2 class="font-extrabold text-base sm:text-lg text-amber-950" data-i18n="direct_mode_title">
+                Organisation des Rendez-vous (Sans secrétariat)
+              </h2>
+            </div>
+            <p class="text-sm sm:text-[15px] text-amber-950/90 leading-relaxed" data-i18n="direct_mode_desc">
+              Le cabinet fonctionne sans secrétariat sur place : les appels sur le fixe (05 37 70 70 75) sont automatiquement transférés vers le mobile du Pr Gharbaoui (06 68 11 27 46). Pour un rendez-vous rapide, envoyez votre demande directement sur son WhatsApp afin qu'il valide l'horaire selon son agenda.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a href="tel:0668112746" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white border border-amber-300 hover:border-brand-azure text-center transition">
+                <span class="text-[11px] font-bold uppercase text-brand-azure" data-i18n="mobile_direct_lbl">Mobile Direct</span>
+                <span class="font-extrabold text-sm sm:text-base text-brand-text" dir="ltr">06 68 11 27 46</span>
+              </a>
+              <a href="tel:0537707075" class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white border border-amber-300 hover:border-brand-orange text-center transition">
+                <span class="text-[11px] font-bold uppercase text-brand-orange" data-i18n="fixe_transfer_lbl">Fixe (Transfert)</span>
+                <span class="font-extrabold text-sm sm:text-base text-brand-text" dir="ltr">05 37 70 70 75</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Carte d'adresse avec bouton Copier & Google Maps -->
+          <div class="bg-white rounded-2xl border border-brand-border shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-orange-500 to-coral-500 bg-brand-orange px-5 py-3.5 text-white flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="font-bold text-sm sm:text-base" data-i18n="addr_label">Adresse du Cabinet — Rabat</span>
+              </div>
+              <button
+                type="button"
+                onclick="copyPracticeAddress()"
+                class="px-3 py-1 rounded-lg bg-white text-brand-text hover:bg-amber-50 font-bold text-xs shadow-2xs transition cursor-pointer"
+              >
+                <span data-i18n="copy_addr_btn">Copier l'adresse</span>
+              </button>
+            </div>
+
+            <div class="p-5 space-y-3.5">
+              <p class="text-base font-semibold text-brand-text leading-relaxed" data-i18n="addr_full">
+                Imm. Saada, Rue Beyrouth, Entrée 3, 6ème étage, Appt 316, Centre Ville, Rabat, Maroc
+              </p>
+
+              <div id="copy-feedback" class="hidden text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2" role="status"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-brand-border">
+                <span class="text-xs font-semibold text-brand-muted" data-i18n="floor_badge">Entrée 3 • 6ème étage • Appt 316</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Imm.+Saada,+Rue+Beyrouth,+Centre+Ville,+Rabat,+Morocco"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-brand-azureDark font-bold text-sm border border-sky-200 transition"
+                >
+                  <span data-i18n="open_gmaps">Itinéraire Google Maps</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION PLATEAU TECHNIQUE & EXPERTISE COLORÉE -->
+    <section id="plateau-technique" class="py-14 sm:py-16 bg-white border-b border-brand-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-brand-azureDark font-bold text-xs uppercase tracking-wider" data-i18n="spec_kicker">
+            Plateau technique &amp; soins
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text" data-i18n="spec_title">
+            Actes &amp; Explorations du Cabinet
+          </h2>
+          <p class="text-base sm:text-lg text-brand-muted" data-i18n="spec_subtitle">
+            Consultation spécialisée adulte et pédiatrique, bilan allergologique complet, explorations du souffle et du sommeil.
+          </p>
+        </div>
+
+        <div id="specialties-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Cartes colorées générées dynamiquement en FR / AR -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION BIBLIOTHÈQUE DES 10 FICHES D'ENSEIGNEMENT PATIENTS -->
+    <section id="fiches-patients" class="py-14 sm:py-16 bg-brand-soft border-b border-brand-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <!-- Tête d'affiche de l'espace pédagogique -->
+        <div class="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 text-orange-800 font-bold text-xs uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
+                <span data-i18n="sheets_kicker">Espace Éducation Thérapeutique • Nouveautés Médicales</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text" data-i18n="sheets_title">
+                10 Fiches d'Enseignement pour les Patients
+              </h2>
+              <p class="text-base text-brand-muted" data-i18n="sheets_subtitle">
+                Cliquez sur une fiche pour découvrir les explications claires, les nouvelles techniques de diagnostic et les traitements actuels. Chaque fiche peut être lue en français ou en arabe et imprimée.
+              </p>
+            </div>
+
+            <!-- Barre de recherche instantanée -->
+            <div class="w-full lg:w-80 shrink-0">
+              <label for="sheet-search" class="sr-only" data-i18n="search_label">Rechercher une fiche</label>
+              <div class="relative">
+                <input
+                  id="sheet-search"
+                  type="search"
+                  oninput="handleSheetSearch(this.value)"
+                  class="w-full ps-10 pe-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-azure bg-brand-soft focus:bg-white focus:outline-none text-sm sm:text-base font-medium"
+                />
+                <svg class="w-5 h-5 text-slate-400 absolute top-3.5 start-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtres par catégorie -->
+          <div id="category-filters" class="flex flex-wrap gap-2.5" role="group" aria-label="Filtrer les fiches par catégorie">
+            <!-- Boutons injectés dynamiquement -->
+          </div>
+        </div>
+
+        <!-- Grille des 10 cartes de fiches avec en-têtes colorés joviaux -->
+        <div id="sheets-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cartes injectées dynamiquement -->
+        </div>
+
+        <p id="no-sheets-msg" class="hidden text-center py-8 text-base font-semibold text-brand-muted bg-white rounded-2xl border border-brand-border" data-i18n="no_sheets_found">
+          Aucune fiche ne correspond à votre recherche. Essayez un autre mot-clé.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION RENDEZ-VOUS 100% WHATSAPP DIRECT (SANS SECRÉTARIAT) -->
+    <section id="rendez-vous" class="py-14 sm:py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider" data-i18n="appt_kicker">
+            Contact direct avec le Pr Gharbaoui
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text" data-i18n="appt_title">
+            Prendre Rendez-vous directement avec le Pr Gharbaoui
+          </h2>
+          <p class="text-base sm:text-lg text-brand-muted" data-i18n="appt_subtitle">
+            Sans secrétariat au cabinet : votre demande est transmise directement sur le WhatsApp personnel du Professeur afin qu'il vous confirme l'horaire exact selon son agenda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Formulaire WhatsApp Direct (Colonne principale) -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl border-2 border-emerald-200 shadow-md overflow-hidden">
+              <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 px-6 py-5 text-white">
+                <h3 class="text-xl sm:text-2xl font-extrabold" data-i18n="wa_form_header">
+                  Formulaire de Demande de RDV WhatsApp
+                </h3>
+                <p class="text-sm text-emerald-50 mt-1" data-i18n="wa_form_sub">
+                  Remplissez ces 4 champs : votre message se prépare automatiquement et s'ouvre sur le WhatsApp du Pr Gharbaoui.
+                </p>
+              </div>
+
+              <form id="whatsapp-rdv-form" onsubmit="sendToProfessorWhatsApp(event)" class="p-6 sm:p-8 space-y-5">
+                <!-- Statut : Nouveau patient ou Ancien patient -->
+                <div>
+                  <label class="block text-sm font-bold text-brand-text mb-2" data-i18n="label_status">
+                    Vous êtes : *
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 has-[:checked]:border-brand-azure has-[:checked]:bg-sky-50/70 cursor-pointer transition">
+                      <input type="radio" name="patientStatus" value="new" checked class="w-4 h-4 text-brand-azure focus:ring-brand-azure" />
+                      <span class="font-bold text-sm sm:text-base text-brand-text" data-i18n="status_new">Nouveau patient</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 has-[:checked]:border-brand-orange has-[:checked]:bg-orange-50/70 cursor-pointer transition">
+                      <input type="radio" name="patientStatus" value="returning" class="w-4 h-4 text-brand-orange focus:ring-brand-orange" />
+                      <span class="font-bold text-sm sm:text-base text-brand-text" data-i18n="status_returning">Ancien patient (suivi)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Nom et Âge / Adulte ou Enfant -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="rdv-name" class="block text-sm font-bold text-brand-text mb-1.5" data-i18n="label_name">
+                      Nom et prénom du patient *
+                    </label>
+                    <input
+                      id="rdv-name"
+                      type="text"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-azure bg-brand-soft focus:bg-white focus:outline-none text-base"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="rdv-age" class="block text-sm font-bold text-brand-text mb-1.5" data-i18n="label_age">
+                      Âge / Adulte ou Enfant *
+                    </label>
+                    <input
+                      id="rdv-age"
+                      type="text"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-azure bg-brand-soft focus:bg-white focus:outline-none text-base"
+                    />
+                  </div>
+                </div>
+
+                <!-- Motif de consultation -->
+                <div>
+                  <label for="rdv-reason" class="block text-sm font-bold text-brand-text mb-1.5" data-i18n="label_reason">
+                    Motif de consultation *
+                  </label>
+                  <select
+                    id="rdv-reason"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-azure bg-brand-soft focus:bg-white focus:outline-none text-base font-medium"
+                  >
+                    <!-- Options injectées selon la langue -->
+                  </select>
+                </div>
+
+                <!-- Créneau souhaité -->
+                <div>
+                  <label for="rdv-slot" class="block text-sm font-bold text-brand-text mb-1.5" data-i18n="label_slot">
+                    Créneau souhaité (jours / moment / urgence relative)
+                  </label>
+                  <input
+                    id="rdv-slot"
+                    type="text"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-azure bg-brand-soft focus:bg-white focus:outline-none text-base"
+                  />
+                </div>
+
+                <!-- Boutons d'envoi direct WhatsApp + Appel -->
+                <div class="space-y-3 pt-2">
+                  <button
+                    type="submit"
+                    class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-base sm:text-lg shadow-md transition cursor-pointer"
+                  >
+                    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.934 9.934 0 004.847 1.25h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.274c-.246.693-1.434 1.325-1.988 1.409-.508.076-1.152.108-1.859-.117-.429-.136-.979-.318-1.685-.623-2.966-1.281-4.903-4.268-5.051-4.465-.148-.197-1.207-1.606-1.207-3.063 0-1.457.763-2.173 1.034-2.469.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.049.911 2.197.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.641-.074.173-.197.74-.862.937-1.158.197-.296.394-.247.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.124.074.715-.172 1.408z" />
+                    </svg>
+                    <span data-i18n="submit_wa_btn">Envoyer ma demande sur WhatsApp au Pr Gharbaoui</span>
+                  </button>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a
+                      href="tel:0668112746"
+                      class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-brand-azureDark border border-sky-200 font-bold text-sm transition"
+                    >
+                      <span data-i18n="call_mobile_btn">Appeler le Mobile :</span>
+                      <span dir="ltr">06 68 11 27 46</span>
+                    </a>
+                    <a
+                      href="tel:0537707075"
+                      class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-sm transition"
+                    >
+                      <span data-i18n="call_fixe_btn">Appeler le Fixe :</span>
+                      <span dir="ltr">05 37 70 70 75</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Aperçu du message généré avec option de copie -->
+                <div id="wa-preview-box" class="hidden rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 space-y-2.5" aria-live="polite">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800" data-i18n="wa_preview_title">
+                      Message préparé pour le Pr Gharbaoui
+                    </span>
+                    <button
+                      type="button"
+                      onclick="copyWhatsAppMessage()"
+                      class="px-3 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold cursor-pointer"
+                    >
+                      <span data-i18n="copy_msg_btn">Copier le message</span>
+                    </button>
+                  </div>
+                  <pre id="wa-preview-text" class="whitespace-pre-wrap font-sans text-sm text-brand-text bg-white rounded-xl p-3.5 border border-emerald-200"></pre>
+                  <p id="wa-copy-status" class="hidden text-xs font-bold text-emerald-800"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Colonne Infos Pratiques & Transfert d'appel -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-brand-soft rounded-3xl border border-brand-border p-6 space-y-5">
+              <h3 class="text-xl font-extrabold text-brand-text" data-i18n="contact_card_title">
+                Lignes Directes &amp; Coordonnées
+              </h3>
+
+              <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-4 border-l-4 border-l-emerald-500 border border-brand-border space-y-1">
+                  <p class="text-xs font-extrabold uppercase text-emerald-700" data-i18n="wa_direct_label">
+                    WhatsApp &amp; Mobile personnel du Pr Gharbaoui
+                  </p>
+                  <a href="https://wa.me/212668112746" target="_blank" rel="noopener noreferrer" class="text-lg font-extrabold text-brand-text hover:text-emerald-700 block" dir="ltr">
+                    06 68 11 27 46 (+212 6 68 11 27 46)
+                  </a>
+                  <p class="text-xs text-brand-muted" data-i18n="wa_direct_note">
+                    Idéal pour les nouveaux rendez-vous et le suivi des anciens patients.
+                  </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border-l-4 border-l-amber-500 border border-brand-border space-y-1">
+                  <p class="text-xs font-extrabold uppercase text-amber-800" data-i18n="fixe_label">
+                    Ligne fixe du cabinet (Transfert automatique)
+                  </p>
+                  <a href="tel:0537707075" class="text-lg font-extrabold text-brand-text hover:text-brand-azure block" dir="ltr">
+                    05 37 70 70 75
+                  </a>
+                  <p class="text-xs text-brand-muted" data-i18n="fixe_transfer_note">
+                    Comme il n'y a pas de secrétariat au cabinet, tout appel sur le 05 37 70 70 75 est transféré automatiquement sur le mobile du Pr Gharbaoui.
+                  </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border-l-4 border-l-sky-500 border border-brand-border space-y-1">
+                  <p class="text-xs font-extrabold uppercase text-brand-azure" data-i18n="email_label">
+                    Adresse électronique
+                  </p>
+                  <a href="mailto:yassergharbaoui@gmail.com" class="font-bold text-brand-text hover:text-brand-azure break-all block" dir="ltr">
+                    yassergharbaoui@gmail.com
+                  </a>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border-l-4 border-l-orange-500 border border-brand-border space-y-1.5">
+                  <p class="text-xs font-extrabold uppercase text-brand-orange" data-i18n="address_label_2">
+                    Localisation du cabinet à Rabat
+                  </p>
+                  <p class="text-sm font-semibold text-brand-text" data-i18n="addr_full">
+                    Imm. Saada, Rue Beyrouth, Entrée 3, 6ème étage, Appt 316, Centre Ville, Rabat, Maroc
+                  </p>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Imm.+Saada,+Rue+Beyrouth,+Centre+Ville,+Rabat,+Morocco"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-extrabold text-brand-azure hover:underline pt-1"
+                  >
+                    <span data-i18n="open_gmaps">Itinéraire Google Maps</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALE DE LECTURE DÉTAILLÉE & IMPRESSION D'UNE FICHE PATIENT -->
+  <div
+    id="printable-sheet-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6 flex items-start justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-sheet-title"
+  >
+    <div id="printable-sheet-card" class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-brand-border overflow-hidden my-4 sm:my-8">
+      <!-- En-tête coloré dynamique de la fiche ouverte -->
+      <div id="modal-sheet-banner" class="px-6 py-6 sm:px-8 sm:py-7 text-white relative">
+        <div class="no-print flex items-center justify-between gap-3 mb-4">
+          <span id="modal-sheet-category" class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-xs font-extrabold uppercase tracking-wider"></span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-brand-text hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span data-i18n="print_sheet_btn">Imprimer la fiche</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="closeSheetModal()"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold transition cursor-pointer"
+              aria-label="Fermer la fiche"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm font-semibold text-white/90 mb-1" data-i18n="modal_doctor_header">
+          Cabinet de Pneumologie et d'Allergologie — Pr Yasser Gharbaoui (Rabat)
+        </p>
+        <h3 id="modal-sheet-title" class="text-2xl sm:text-3xl font-extrabold leading-snug"></h3>
+        <p id="modal-sheet-subtitle" class="text-sm sm:text-base text-white/95 mt-2 leading-relaxed"></p>
+      </div>
+
+      <!-- Corps structuré de la fiche (5 rubriques pédagogiques) -->
+      <div id="modal-sheet-body" class="p-6 sm:p-8 space-y-5 bg-white">
+        <!-- Injecté dynamiquement -->
+      </div>
+
+      <!-- Pied de modale : prise de RDV WhatsApp rapide ou fermeture -->
+      <div class="no-print bg-brand-soft border-t border-brand-border px-6 py-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href="#rendez-vous"
+          onclick="closeSheetModal()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-sm transition"
+        >
+          <span data-i18n="modal_rdv_cta">Prendre RDV sur WhatsApp pour ce sujet</span>
+        </a>
+        <button
+          type="button"
+          onclick="closeSheetModal()"
+          class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-brand-text border border-brand-border font-bold text-sm transition cursor-pointer"
+        >
+          <span data-i18n="close_btn">Fermer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOUTON FLOTTANT WHATSAPP PERMANENT (BAS D'ÉCRAN) -->
+  <a
+    href="#rendez-vous"
+    class="no-print fixed bottom-5 end-5 z-40 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-sm sm:text-base shadow-xl border-2 border-white transition transform hover:scale-105"
+    aria-label="Prendre rendez-vous sur WhatsApp avec le Pr Gharbaoui"
+  >
+    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.934 9.934 0 004.847 1.25h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.274c-.246.693-1.434 1.325-1.988 1.409-.508.076-1.152.108-1.859-.117-.429-.136-.979-.318-1.685-.623-2.966-1.281-4.903-4.268-5.051-4.465-.148-.197-1.207-1.606-1.207-3.063 0-1.457.763-2.173 1.034-2.469.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.049.911 2.197.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.641-.074.173-.197.74-.862.937-1.158.197-.296.394-.247.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.124.074.715-.172 1.408z" />
+    </svg>
+    <span data-i18n="floating_wa_btn">RDV WhatsApp</span>
+  </a>
+
+  <!-- PIED DE PAGE -->
+  <footer class="bg-brand-soft border-t border-brand-border pt-10 pb-24">
+    <div class="h-1 w-full joy-ribbon mb-8"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-brand-border">
+        <div>
+          <p class="font-extrabold text-lg text-brand-text" data-i18n="brand_name">
+            Cabinet de Pneumologie et d'Allergologie
+          </p>
+          <p class="text-sm text-brand-muted" data-i18n="footer_sub">
+            Pr Yasser Gharbaoui • Imm. Saada, Rue Beyrouth, Entrée 3, 6ème étage, Appt 316, Centre Ville, Rabat
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-sm font-bold text-brand-azureDark">
+          <a href="https://wa.me/212668112746" target="_blank" rel="noopener noreferrer" dir="ltr" class="text-emerald-700 hover:underline">WhatsApp : 06 68 11 27 46</a>
+          <span>•</span>
+          <a href="tel:0537707075" dir="ltr" class="hover:underline">05 37 70 70 75</a>
+          <span>•</span>
+          <a href="mailto:yassergharbaoui@gmail.com" dir="ltr" class="hover:underline">yassergharbaoui@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-brand-border text-sm text-brand-muted leading-relaxed">
+        <p class="font-bold text-brand-text mb-1" data-i18n="disclaimer_title">
+          Information médicale importante
+        </p>
+        <p data-i18n="disclaimer_body">
+          Les 10 fiches d'enseignement proposées sur ce site ont une vocation éducative afin d'aider les patients à mieux comprendre les maladies respiratoires et les progrès médicaux. Elles ne remplacent pas une consultation médicale personnalisée. En cas de détresse respiratoire aiguë ou de douleur thoracique intense, contactez immédiatement les urgences.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * État de l'application : langue ('fr' | 'ar'), filtre de catégorie, terme de recherche et index de fiche ouverte.
+     */
+    let currentLang = 'fr';
+    let selectedCategory = 'all';
+    let searchQuery = '';
+    let activeModalSheetIndex = null;
+
+    /**
+     * Traductions complètes de l'interface (FR / AR).
+     */
+    const UI_TEXT = {
+      fr: {
+        page_title: "Cabinet de Pneumologie et d'Allergologie — Pr Yasser Gharbaoui | Rabat",
+        lang_toggle_label: "Français | العربية",
+        top_location: "Imm. Saada, Rue Beyrouth, Centre Ville, Rabat",
+        top_no_secretary: "RDV direct avec le Pr Gharbaoui via WhatsApp (sans secrétariat)",
+        brand_name: "Cabinet de Pneumologie et d'Allergologie",
+        brand_doctor: "Pr Yasser Gharbaoui — Rabat",
+        nav_expertise: "Plateau Technique",
+        nav_sheets: "Fiches Info Patients (10)",
+        nav_appointment: "RDV WhatsApp & Accès",
+        nav_expertise_short: "Actes & Soins",
+        nav_sheets_short: "10 Fiches Patients",
+        nav_appointment_short: "RDV WhatsApp",
+        hero_badge: "Pneumologie • Allergologie • Sommeil — Adultes & Enfants",
+        hero_title: "Cabinet de Pneumologie et d'Allergologie",
+        doctor_name: "Pr Yasser Gharbaoui",
+        doctor_role_1: "Spécialiste des Maladies Respiratoires & Allergologie (Adultes et Enfants)",
+        city_badge: "Rabat • Centre Ville",
+        doctor_cred_1: "Professeur de l'Enseignement Supérieur Assistant",
+        doctor_cred_2: "Ex-Médecin Commandant des Hôpitaux Militaires",
+        doctor_cred_3: "Ex-Interne de l'Hôpital Hôtel-Dieu – Paris V",
+        hero_intro: "Une prise en charge moderne, attentive et humaine des maladies respiratoires et allergiques de l'adulte et de l'enfant, enrichie de 10 fiches pédagogiques complètes en français et en arabe sur les dernières avancées diagnostiques et thérapeutiques.",
+        cta_book_wa: "Prendre RDV via WhatsApp",
+        cta_sheets: "Explorer les 10 Fiches Patients",
+        direct_mode_title: "Organisation des Rendez-vous (Sans secrétariat)",
+        direct_mode_desc: "Le cabinet fonctionne sans secrétariat sur place : les appels sur le fixe (05 37 70 70 75) sont automatiquement transférés vers le mobile du Pr Gharbaoui (06 68 11 27 46). Pour un rendez-vous rapide, envoyez votre demande directement sur son WhatsApp afin qu'il valide l'horaire selon son agenda.",
+        mobile_direct_lbl: "Mobile Direct",
+        fixe_transfer_lbl: "Fixe (Transfert)",
+        addr_label: "Adresse du Cabinet — Rabat",
+        copy_addr_btn: "Copier l'adresse",
+        addr_copied: "Adresse copiée dans le presse-papiers.",
+        addr_full: "Imm. Saada, Rue Beyrouth, Entrée 3, 6ème étage, Appt 316, Centre Ville, Rabat, Maroc",
+        floor_badge: "Entrée 3 • 6ème étage • Appt 316",
+        open_gmaps: "Itinéraire Google Maps",
+        spec_kicker: "Plateau technique & soins",
+        spec_title: "Actes & Explorations du Cabinet",
+        spec_subtitle: "Consultation spécialisée adulte et pédiatrique, bilan allergologique complet, explorations du souffle et du sommeil.",
+        sheets_kicker: "Espace Éducation Thérapeutique • Nouveautés Médicales",
+        sheets_title: "10 Fiches d'Enseignement pour les Patients",
+        sheets_subtitle: "Cliquez sur une fiche pour découvrir les explications claires, les nouvelles techniques de diagnostic et les traitements actuels. Chaque fiche peut être lue en français ou en arabe et imprimée.",
+        search_label: "Rechercher une fiche",
+        search_placeholder: "Rechercher (asthme, sommeil, EFR, tabac...)",
+        no_sheets_found: "Aucune fiche ne correspond à votre recherche. Essayez un autre mot-clé.",
+        read_sheet_btn: "Lire la fiche complète",
+        print_sheet_btn: "Imprimer la fiche",
+        modal_doctor_header: "Cabinet de Pneumologie et d'Allergologie — Pr Yasser Gharbaoui (Rabat)",
+        modal_rdv_cta: "Prendre RDV sur WhatsApp pour ce sujet",
+        close_btn: "Fermer",
+        appt_kicker: "Contact direct avec le Pr Gharbaoui",
+        appt_title: "Prendre Rendez-vous directement avec le Pr Gharbaoui",
+        appt_subtitle: "Sans secrétariat au cabinet : votre demande est transmise directement sur le WhatsApp personnel du Professeur afin qu'il vous confirme l'horaire exact selon son agenda.",
+        wa_form_header: "Formulaire de Demande de RDV WhatsApp",
+        wa_form_sub: "Remplissez ces 4 champs : votre message se prépare automatiquement et s'ouvre sur le WhatsApp du Pr Gharbaoui.",
+        label_status: "Vous êtes : *",
+        status_new: "Nouveau patient",
+        status_returning: "Ancien patient (suivi)",
+        label_name: "Nom et prénom du patient *",
+        placeholder_name: "Ex. : Karim Benali",
+        label_age: "Âge / Adulte ou Enfant *",
+        placeholder_age: "Ex. : Adulte 42 ans ou Enfant 7 ans",
+        label_reason: "Motif de consultation *",
+        label_slot: "Créneau souhaité (jours / moment / urgence relative)",
+        placeholder_slot: "Ex. : Matin en semaine, ou dès que possible...",
+        submit_wa_btn: "Envoyer ma demande sur WhatsApp au Pr Gharbaoui",
+        call_mobile_btn: "Appeler le Mobile :",
+        call_fixe_btn: "Appeler le Fixe :",
+        wa_preview_title: "Message préparé pour le Pr Gharbaoui",
+        copy_msg_btn: "Copier le message",
+        wa_copied_ok: "Message copié ! Vous pouvez aussi le coller directement dans WhatsApp.",
+        contact_card_title: "Lignes Directes & Coordonnées",
+        wa_direct_label: "WhatsApp & Mobile personnel du Pr Gharbaoui",
+        wa_direct_note: "Idéal pour les nouveaux rendez-vous et le suivi des anciens patients.",
+        fixe_label: "Ligne fixe du cabinet (Transfert automatique)",
+        fixe_transfer_note: "Comme il n'y a pas de secrétariat au cabinet, tout appel sur le 05 37 70 70 75 est transféré automatiquement sur le mobile du Pr Gharbaoui.",
+        email_label: "Adresse électronique",
+        address_label_2: "Localisation du cabinet à Rabat",
+        floating_wa_btn: "RDV WhatsApp",
+        footer_sub: "Pr Yasser Gharbaoui • Imm. Saada, Rue Beyrouth, Entrée 3, 6ème étage, Appt 316, Centre Ville, Rabat",
+        disclaimer_title: "Information médicale importante",
+        disclaimer_body: "Les 10 fiches d'enseignement proposées sur ce site ont une vocation éducative afin d'aider les patients à mieux comprendre les maladies respiratoires et les progrès médicaux. Elles ne remplacent pas une consultation médicale personnalisée. En cas de détresse respiratoire aiguë ou de douleur thoracique intense, contactez immédiatement les urgences.",
+        categories: [
+          { id: 'all', label: 'Toutes les fiches (10)' },
+          { id: 'diseases', label: 'Maladies respiratoires' },
+          { id: 'sleep_allergy', label: 'Sommeil & Allergies' },
+          { id: 'exams', label: 'Examens & Techniques modernes' },
+          { id: 'prevention', label: 'Prévention & Traitements' }
+        ],
+        reasons: [
+          "Consultation pneumologie (Adulte / Enfant)",
+          "Asthme / Allergologie & Tests cutanés",
+          "Apnée du sommeil / Polygraphie ventilatoire",
+          "Exploration fonctionnelle respiratoire (EFR / Spirométrie)",
+          "Endoscopie bronchique",
+          "Toux chronique / BPCO",
+          "Bilan post-tabac & Sevrage tabagique",
+          "Autre avis spécialisé"
+        ]
+      },
+      ar: {
+        page_title: "عيادة أمراض الجهاز التنفسي والحساسية — البروفيسور ياسر الغرباوي | الرباط",
+        lang_toggle_label: "العربية | Français",
+        top_location: "عمارة السعادة، شارع بيروت، وسط المدينة، الرباط",
+        top_no_secretary: "موعد مباشر مع البروفيسور الغرباوي عبر واتساب (بدون سكرتارية)",
+        brand_name: "عيادة أمراض الجهاز التنفسي والحساسية",
+        brand_doctor: "البروفيسور ياسر الغرباوي — الرباط",
+        nav_expertise: "الخدمات والفحوصات",
+        nav_sheets: "بطاقات توعية للمرضى (10)",
+        nav_appointment: "موعد واتساب والموقع",
+        nav_expertise_short: "الفحوصات",
+        nav_sheets_short: "10 بطاقات توعية",
+        nav_appointment_short: "موعد واتساب",
+        hero_badge: "أمراض الرئة • الحساسية • اضطرابات النوم — للكبار والأطفال",
+        hero_title: "عيادة أمراض الجهاز التنفسي والحساسية",
+        doctor_name: "البروفيسور ياسر الغرباوي",
+        doctor_role_1: "أخصائي أمراض الجهاز التنفسي والحساسية (للكبار والأطفال)",
+        city_badge: "الرباط • وسط المدينة",
+        doctor_cred_1: "أستاذ التعليم العالي مساعد",
+        doctor_cred_2: "طبيب كولونيل سابق بالمستشفيات العسكرية",
+        doctor_cred_3: "طبيب داخلي سابق بمستشفى أوتيل ديو – باريس 5",
+        hero_intro: "متابعة طبية حديثة وشاملة لأمراض الجهاز التنفسي والحساسية لدى الكبار والأطفال، مدعومة بـ 10 بطاقات تثقيفية مفصلة بالفرنسية والعربية حول أحدث تقنيات التشخيص والعلاج.",
+        cta_book_wa: "حجز موعد عبر واتساب",
+        cta_sheets: "تصفح 10 بطاقات للمرضى",
+        direct_mode_title: "تنظيم المواعيد (بدون سكرتارية بالعيادة)",
+        direct_mode_desc: "تعمل العيادة بدون سكرتارية في عين المكان: جميع المكالمات على الرقم الثابت (05 37 70 70 75) تُحوَّل تلقائياً إلى الهاتف المحمول للبروفيسور الغرباوي (06 68 11 27 46). لحجز موعد بسرعة، أرسل طلبك مباشرة عبر واتساب ليؤكد لك التوقيت المناسب حسب جدول مواعيده.",
+        mobile_direct_lbl: "المحمول المباشر",
+        fixe_transfer_lbl: "الثابت (تحويل تلقائي)",
+        addr_label: "عنوان العيادة — الرباط",
+        copy_addr_btn: "نسخ العنوان",
+        addr_copied: "تم نسخ العنوان بنجاح.",
+        addr_full: "عمارة السعادة، شارع بيروت، مدخل 3، الطابق 6، شقة 316، وسط المدينة، الرباط، المغرب",
+        floor_badge: "مدخل 3 • الطابق 6 • شقة 316",
+        open_gmaps: "الموقع على خرائط غوغل",
+        spec_kicker: "التجهيزات والخبرات الطبية",
+        spec_title: "فحوصات وعلاجات العيادة",
+        spec_subtitle: "استشارات متخصصة للكبار والأطفال، اختبارات الحساسية، قياس وظائف التنفس وفحص اضطرابات النوم.",
+        sheets_kicker: "فضاء التثقيف الصحي • المستجدات الطبية",
+        sheets_title: "10 بطاقات تعليمية وتثقيفية للمرضى",
+        sheets_subtitle: "اضغط على أي بطاقة لقراءة الشرح المبسط وأحدث وسائل التشخيص والعلاج المتوفرة حالياً، مع إمكانية القراءة بالعربية أو الفرنسية وطباعة البطاقة.",
+        search_label: "البحث في البطاقات",
+        search_placeholder: "ابحث (الربو، النوم، وظائف التنفس، التدخين...)",
+        no_sheets_found: "لا توجد بطاقة مطابقة لبحثك. جرب كلمة مفتاحية أخرى.",
+        read_sheet_btn: "قراءة البطاقة كاملة",
+        print_sheet_btn: "طباعة البطاقة",
+        modal_doctor_header: "عيادة أمراض الجهاز التنفسي والحساسية — البروفيسور ياسر الغرباوي (الرباط)",
+        modal_rdv_cta: "حجز موعد عبر واتساب بخصوص هذا الموضوع",
+        close_btn: "إغلاق",
+        appt_kicker: "تواصل مباشر مع البروفيسور الغرباوي",
+        appt_title: "حجز موعد مباشرة مع البروفيسور الغرباوي",
+        appt_subtitle: "بدون سكرتارية بالعيادة: يصل طلبك مباشرة إلى الواتساب الشخصي للبروفيسور لتأكيد الموعد المناسب حسب جدول عمله.",
+        wa_form_header: "استمارة طلب موعد عبر واتساب",
+        wa_form_sub: "املأ هذه الخانات البسيطة: سيتم تجهيز رسالتك تلقائياً وفتحها مباشرة في واتساب البروفيسور الغرباوي.",
+        label_status: "الصفة : *",
+        status_new: "مريض جديد",
+        status_returning: "مريض سابق (متابعة)",
+        label_name: "الاسم الكامل للمريض *",
+        placeholder_name: "مثال: كريم بنعلي",
+        label_age: "العمر / بالغ أم طفل *",
+        placeholder_age: "مثال: بالغ 42 سنة أو طفل 7 سنوات",
+        label_reason: "سبب الاستشارة *",
+        label_slot: "الفترة المفضلة (الأيام / الصباح أو المساء / استعجال نسبي)",
+        placeholder_slot: "مثال: صباحاً خلال الأسبوع، أو في أقرب وقت...",
+        submit_wa_btn: "إرسال طلبي عبر واتساب إلى البروفيسور الغرباوي",
+        call_mobile_btn: "اتصال بالمحمول:",
+        call_fixe_btn: "اتصال بالثابت:",
+        wa_preview_title: "الرسالة الجاهزة للبروفيسور الغرباوي",
+        copy_msg_btn: "نسخ الرسالة",
+        wa_copied_ok: "تم نسخ الرسالة! يمكنك أيضاً لصقها مباشرة في واتساب.",
+        contact_card_title: "الخطوط المباشرة وبيانات الاتصال",
+        wa_direct_label: "واتساب والهاتف الشخصي للبروفيسور الغرباوي",
+        wa_direct_note: "مثالي لطلب المواعيد الجديدة ومتابعة المرضى السابقين.",
+        fixe_label: "الهاتف الثابت للعيادة (تحويل تلقائي)",
+        fixe_transfer_note: "نظراً لعدم وجود سكرتارية بالعيادة، يتم تحويل كل مكالمة على الرقم 05 37 70 70 75 تلقائياً إلى الهاتف المحمول للبروفيسور الغرباوي.",
+        email_label: "البريد الإلكتروني",
+        address_label_2: "موقع العيادة بالرباط",
+        floating_wa_btn: "موعد واتساب",
+        footer_sub: "البروفيسور ياسر الغرباوي • عمارة السعادة، شارع بيروت، مدخل 3، الطابق 6، شقة 316، وسط المدينة، الرباط",
+        disclaimer_title: "تنبيه طبي مهم",
+        disclaimer_body: "تهدف البطاقات التثقيفية العشر المنشورة في هذا الموقع إلى توعية المرضى وتبسيط المستجدات الطبية، ولا تغني عن الاستشارة الطبية المباشرة والفحص السريري. في حالة ضيق التنفس الحاد أو ألم الصدر الشديد، يُرجى التوجه فوراً إلى مصلحة المستعجلات.",
+        categories: [
+          { id: 'all', label: 'جميع البطاقات (10)' },
+          { id: 'diseases', label: 'أمراض الجهاز التنفسي' },
+          { id: 'sleep_allergy', label: 'النوم والحساسية' },
+          { id: 'exams', label: 'الفحوصات والتقنيات الحديثة' },
+          { id: 'prevention', label: 'الوقاية والعلاجات' }
+        ],
+        reasons: [
+          "استشارة أمراض الجهاز التنفسي (كبار / أطفال)",
+          "الربو / الحساسية واختبارات الجلد",
+          "انقطاع التنفس أثناء النوم / تخطيط التنفس الليلي",
+          "فحوصات وظائف التنفس (EFR / قياس التنفس)",
+          "تنظير القصبات الهوائية",
+          "السعال المزمن / الانسداد الرئوي المزمن (BPCO)",
+          "فحص ما بعد التدخين والمساعدة على الإقلاع",
+          "استشارة متخصصة أخرى"
+        ]
+      }
+    };
+
+    /**
+     * Cartes colorées du plateau technique & actes du cabinet.
+     */
+    const EXPERTISE_CARDS = [
+      {
+        accent: 'from-sky-500 to-blue-600',
+        border: 'border-sky-200',
+        badgeBg: 'bg-sky-100 text-sky-800',
+        sheetIndex: 0,
+        fr: {
+          tag: 'Adultes & Enfants',
+          title: 'Consultation Pneumologie Adulte & Pédiatrique',
+          desc: 'Prise en charge globale des pathologies bronchiques, pulmonaires et pleurales, toux persistante, essoufflement et suivi respiratoire personnalisé.'
+        },
+        ar: {
+          tag: 'كبار وأطفال',
+          title: 'استشارات أمراض الرئة للكبار والأطفال',
+          desc: 'رعاية شاملة لأمراض القصبات والرئتين والغشاء البلوري، السعال المستمر، ضيق التنفس والمتابعة التنفسية الدقيقة.'
+        }
+      },
+      {
+        accent: 'from-orange-500 to-amber-500',
+        border: 'border-orange-200',
+        badgeBg: 'bg-orange-100 text-orange-800',
+        sheetIndex: 1,
+        fr: {
+          tag: 'Allergologie',
+          title: 'Allergologie & Prick-Tests Cutanés',
+          desc: 'Identification précise des allergènes respiratoires (acariens, pollens, moisissures, animaux), bilan moléculaire et désensibilisation moderne.'
+        },
+        ar: {
+          tag: 'الحساسية',
+          title: 'الحساسية واختبارات الجلد (Prick-Tests)',
+          desc: 'تحديد دقيق لمسببات الحساسية التنفسية (عث الغبار، حبوب اللقاح، الفطريات، الحيوانات) والعلاج المناعي الحديث.'
+        }
+      },
+      {
+        accent: 'from-emerald-500 to-teal-600',
+        border: 'border-emerald-200',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        sheetIndex: 4,
+        fr: {
+          tag: 'Mesure du Souffle',
+          title: 'Spirométrie & Explorations Fonctionnelles (EFR)',
+          desc: 'Mesure indolore des débits et volumes pulmonaires, test de réversibilité bronchique, suivi de l’asthme et dépistage précoce de la BPCO.'
+        },
+        ar: {
+          tag: 'قياس التنفس',
+          title: 'قياس التنفس وفحوصات وظائف الرئة (EFR)',
+          desc: 'قياس غير مؤلم لسعة الرئتين وتدفق الهواء، اختبار استجابة القصبات، متابعة الربو والكشف المبكر عن الانسداد الرئوي.'
+        }
+      },
+      {
+        accent: 'from-indigo-500 to-sky-600',
+        border: 'border-indigo-200',
+        badgeBg: 'bg-indigo-100 text-indigo-800',
+        sheetIndex: 2,
+        fr: {
+          tag: 'Médecine du Sommeil',
+          title: 'Polygraphie Ventilatoire du Sommeil (Ambulatoire)',
+          desc: 'Enregistrement nocturne confortable à domicile pour diagnostiquer le syndrome d’apnées du sommeil et adapter le traitement par PPC ou orthèse.'
+        },
+        ar: {
+          tag: 'طب النوم',
+          title: 'تخطيط التنفس الليلي أثناء النوم (بالمنزل)',
+          desc: 'تسجيل ليلي مريح في المنزل لتشخيص متلازمة انقطاع التنفس أثناء النوم وضبط العلاج المناسب.'
+        }
+      },
+      {
+        accent: 'from-rose-500 to-red-600',
+        border: 'border-rose-200',
+        badgeBg: 'bg-rose-100 text-rose-800',
+        sheetIndex: 5,
+        fr: {
+          tag: 'Endoscopie',
+          title: 'Endoscopie Bronchique (Fibroscopie)',
+          desc: 'Exploration visuelle haute définition des voies aériennes et prélèvements ciblés réalisés en clinique partenaire dans des conditions optimales de confort.'
+        },
+        ar: {
+          tag: 'التنظير',
+          title: 'تنظير القصبات الهوائية (الفيبروسكوبي)',
+          desc: 'فحص بصري عالي الدقة للمسالك الهوائية وأخذ عينات موجهة في مصحة شريكة وفق أعلى معايير السلامة والراحة.'
+        }
+      },
+      {
+        accent: 'from-amber-500 to-yellow-500',
+        border: 'border-amber-200',
+        badgeBg: 'bg-amber-100 text-amber-900',
+        sheetIndex: 9,
+        fr: {
+          tag: 'Prévention & Souffle',
+          title: 'Bilan Post-Tabac & Sevrage Tabagique',
+          desc: 'Accompagnement personnalisé pour arrêter de fumer durablement, dépistage précoce des lésions respiratoires et récupération de la capacité respiratoire.'
+        },
+        ar: {
+          tag: 'الوقاية والتنفس',
+          title: 'فحص ما بعد التدخين والمساعدة على الإقلاع',
+          desc: 'مرافقة طبية مخصصة للإقلاع النهائي عن التدخين، الكشف المبكر عن تأثيرات التبغ واستعادة كفاءة التنفس.'
+        }
+      }
+    ];
+
+    /**
+     * BIBLIOTHÈQUE COMPLÈTE DES 10 FICHES D'ENSEIGNEMENT PATIENTS (Bilingues FR / AR avec nouveautés diagnostiques et thérapeutiques).
+     */
+    const PATIENT_SHEETS = [
+      {
+        id: 1,
+        category: 'diseases',
+        headerGradient: 'from-sky-600 to-blue-600',
+        badgeBg: 'bg-sky-100 text-sky-800',
+        fr: {
+          catLabel: 'Maladies respiratoires',
+          title: "1. L'Asthme (Adulte et Enfant)",
+          subtitle: "Contrôle durable de l'inflammation bronchique, stratégie moderne CSI-formotérol (MART) et biothérapies ciblées.",
+          whatIsIt: "L'asthme est une maladie inflammatoire chronique des bronches qui touche aussi bien l'enfant que l'adulte. Sous l'effet de déclencheurs (allergènes, virus, effort, air froid), la paroi des bronches gonfle et les muscles bronchiques se contractent, rétrécissant le passage de l'air.",
+          alerts: [
+            "Essoufflement, sifflements dans la poitrine ou toux sèche, surtout la nuit ou au petit matin.",
+            "Besoin d'utiliser son inhalateur de secours plus de 2 fois par semaine : signe d'un asthme insuffisamment contrôlé.",
+            "Urgence : difficulté à parler ou marcher, lèvres bleutées, ou absence d'amélioration rapide après le traitement de secours."
+          ],
+          diagNews: "Aujourd'hui, en plus de la spirométrie avec test de réversibilité, la mesure de la fraction expirée du monoxyde d'azote (FeNO) permet d'évaluer en quelques secondes l'inflammation allergique des bronches, tandis que le bilan allergologique moléculaire affine l'identification des déclencheurs.",
+          txNews: "Les recommandations internationales privilégient désormais l'association inhalée corticoïde + formotérol à la fois en traitement de fond et de secours (stratégie MART/SMART), réduisant nettement les crises sévères. Pour les formes sévères, les biothérapies ciblées (anticorps monoclonaux) transforment la qualité de vie en évitant la cortisone orale.",
+          tips: [
+            "Ne jamais arrêter son traitement de fond sans avis médical, même lorsque la respiration redevient normale.",
+            "Faire vérifier régulièrement sa technique d'inhalation (et l'usage de la chambre d'inhalation chez l'enfant) en consultation.",
+            "Traiter parallèlement une rhinite allergique associée pour stabiliser durablement les bronches."
+          ]
+        },
+        ar: {
+          catLabel: 'أمراض الجهاز التنفسي',
+          title: "1. الربو (لدى الكبار والأطفال)",
+          subtitle: "التحكم المستدام في التهاب القصبات، الاستراتيجية العلاجية الحديثة (MART) والعلاجات البيولوجية الموجهة.",
+          whatIsIt: "الربو هو التهاب مزمن في القصبات الهوائية يصيب الأطفال والكبار على حد سواء. عند التعرض لمحفزات مثل مسببات الحساسية أو الفيروسات أو المجهود أو الهواء البارد، يتورم جدار القصبات وتنقبض عضلاتها مما يضيّق مجرى الهواء.",
+          alerts: [
+            "ضيق التنفس أو صفير في الصدر أو سعال جاف، خاصة أثناء الليل أو في الصباح الباكر.",
+            "الحاجة إلى استعمال البخاخ المسعف أكثر من مرتين أسبوعياً، وهو مؤشر على عدم استقرار الربو.",
+            "علامة استعجال: صعوبة في الكلام أو المشي، أو عدم التحسن السريع بعد أخذ الدواء المسعف."
+          ],
+          diagNews: "إلى جانب قياس التنفس (Spirométrie)، تتيح التقنيات الحديثة قياس أكسيد النيتريك في هواء الزفير (FeNO) لتقييم درجة الالتهاب التحسسي في القصبات بدقة وسرعة، مع تحاليل الحساسية الجزيئية لتحديد المحفزات.",
+          txNews: "تعتمد التوصيات الطبية الحديثة استراتيجية الجمع بين الكورتيكوستيرويد المستنشق والفورموتيرول كعلاج وقائي ومسعف في آن واحد (MART)، مما يقلل النوبات الشديدة بشكل ملحوظ. وفي الحالات الشديدة، توفر العلاجات البيولوجية الموجهة بديلاً فعالاً يغني عن الكورتيزون الفموي المتكرر.",
+          tips: [
+            "عدم إيقاف علاج الأساس دون استشارة الطبيب حتى مع اختفاء الأعراض تماماً.",
+            "مراجعة طريقة استعمال البخاخ (أو غرفة الاستنشاق للأطفال) خلال كل زيارة طبية.",
+            "علاج حساسية الأنف المصاحبة لأن استقرار الأنف ينعكس مباشرة على استقرار القصبات."
+          ]
+        }
+      },
+      {
+        id: 2,
+        category: 'sleep_allergy',
+        headerGradient: 'from-orange-500 to-amber-500',
+        badgeBg: 'bg-orange-100 text-orange-800',
+        fr: {
+          catLabel: 'Sommeil & Allergies',
+          title: "2. Les Allergies Respiratoires (Rhinite & Conjonctivite)",
+          subtitle: "Tests cutanés (Prick-tests), allergologie moléculaire et immunothérapie sublinguale moderne.",
+          whatIsIt: "La rhinite et la conjonctivite allergiques résultent d'une réaction immunitaire excessive face à des allergènes aériens : acariens de la poussière, pollens d'arbres ou de graminées, moisissures ou phanères d'animaux. Non traitée, la rhinite allergique multiplie par 3 le risque d'asthme.",
+          alerts: [
+            "Salves d'éternuements au réveil, nez qui coule clair ou nez bouché chronique perturbant le sommeil.",
+            "Démangeaisons du nez, du palais, de la gorge et yeux rouges, larmoyants ou qui grattent.",
+            "Apparition d'une toux sèche ou d'un essoufflement signant une atteinte bronchique associée."
+          ],
+          diagNews: "Les tests cutanés (Prick-tests) réalisés au cabinet donnent un résultat fiable en 15 minutes. Ils sont complétés au besoin par le dosage des IgE spécifiques recombinantes (allergologie moléculaire) pour distinguer les vraies sensibilisations majeures des réactions croisées.",
+          txNews: "Outre les sprays nasaux combinés (corticoïde local + antihistaminique à action rapide) et les antihistaminiques non sédatifs de dernière génération, l'immunothérapie allergénique (désensibilisation sublinguale en comprimés fondants ou gouttes) agit sur la cause même de l'allergie.",
+          tips: [
+            "Aérer la chambre 15 minutes chaque matin, utiliser des housses anti-acariens et laver la literie à 60°C.",
+            "Effectuer un lavage nasal quotidien au sérum physiologique pour éliminer mécaniquement les allergènes.",
+            "Éviter l'exposition au tabac et aux parfums d'intérieur irritants."
+          ]
+        },
+        ar: {
+          catLabel: 'النوم والحساسية',
+          title: "2. الحساسية التنفسية (التهاب الأنف والملتحمة التحسسي)",
+          subtitle: "اختبارات الجلد السريعة، التحاليل الجزيئية والعلاج المناعي الحديث تحت اللسان.",
+          whatIsIt: "تنتج حساسية الأنف والعين عن استجابة مفرطة للجهاز المناعي تجاه مواد محمولة في الهواء مثل عث الغبار المنزلي، حبوب اللقاح، الفطريات أو وبر الحيوانات. وإهمال علاج حساسية الأنف يضاعف خطر الإصابة بالربو.",
+          alerts: [
+            "نوبات عطاس متكررة صباحاً، سيلان مائي أو انسداد مزمن في الأنف يؤثر على جودة النوم.",
+            "حكة في الأنف أو الحلق مع احمرار ودمع وحكة في العينين.",
+            "ظهور سعال جاف أو ضيق تنفس مما يشير إلى امتداد الحساسية نحو القصبات الهوائية."
+          ],
+          diagNews: "توفر اختبارات الوخز الجلدي (Prick-tests) بالعيادة نتيجة دقيقة خلال 15 دقيقة، ويمكن دعمها بتحاليل الحساسية الجزيئية لتحديد البروتين المسبب للحساسية بدقة عالية.",
+          txNews: "إلى جانب مضادات الهيستامين الحديثة التي لا تسبب النعاس والبخاخات الأنفية المزدوجة سريعة المفعول، يتيح العلاج المناعي تحت اللسان (أقراص تذوب تحت اللسان أو قطرات) تعديل استجابة الجسم وعلاج سبب الحساسية من الجذور.",
+          tips: [
+            "تهوية غرفة النوم يومياً واستعمال أغطية مضادة لعث الغبار وغسل المفروشات بماء ساخن.",
+            "غسل الأنف يومياً بمحلول ملحي لإزالة مسببات الحساسية العالقة.",
+            "تجنب التدخين ومعطرات الجو المهيجة للأغشية التنفسية."
+          ]
+        }
+      },
+      {
+        id: 3,
+        category: 'sleep_allergy',
+        headerGradient: 'from-indigo-600 to-sky-600',
+        badgeBg: 'bg-indigo-100 text-indigo-800',
+        fr: {
+          catLabel: 'Sommeil & Allergies',
+          title: "3. Le Syndrome d'Apnées du Sommeil (SAOS)",
+          subtitle: "Dépistage ambulatoire par polygraphie nocturne, appareils PPC silencieux et orthèses d'avancée mandibulaire.",
+          whatIsIt: "Le syndrome d'apnées obstructives du sommeil (SAOS) correspond à des fermetures répétées du pharynx pendant le sommeil, provoquant des arrêts respiratoires de 10 secondes ou plus. Chaque pause entraîne un micro-éveil et une baisse d'oxygène qui fatiguent le cœur et le cerveau.",
+          alerts: [
+            "Ronflements forts et réguliers entrecoupés de silences respiratoires remarqués par le conjoint.",
+            "Réveils en sursaut avec sensation d'étouffement, bouche sèche et envies fréquentes d'uriner la nuit.",
+            "Fatigue intense dès le réveil, maux de tête matinaux, somnolence au volant et hypertension artérielle résistante."
+          ],
+          diagNews: "Le dépistage se fait très simplement à domicile grâce à la polygraphie ventilatoire nocturne : un petit boîtier ambulatoire léger enregistre pendant votre sommeil naturel le flux d'air, les efforts respiratoires, l'oxygénation et le pouls sans hospitalisation.",
+          txNews: "Les appareils de Pression Positive Continue (PPC / CPAP) de nouvelle génération sont ultra-silencieux, dotés d'humidificateurs chauffants intelligents, de masques souples minimalistes et d'un télésuivi connecté. Pour les formes légères à modérées, l'orthèse d'avancée mandibulaire sur mesure constitue une alternative efficace.",
+          tips: [
+            "Maintenir un poids équilibré : une perte de poids même modérée réduit nettement le nombre d'apnées.",
+            "Éviter l'alcool et les somnifères le soir, qui relâchent excessivement les muscles de la gorge.",
+            "Privilégier le sommeil sur le côté plutôt que sur le dos."
+          ]
+        },
+        ar: {
+          catLabel: 'النوم والحساسية',
+          title: "3. متلازمة انقطاع التنفس أثناء النوم (SAOS)",
+          subtitle: "التشخيص المنزلي بتخطيط التنفس الليلي، أجهزة الضغط الإيجابي الهادئة والجبائر الفموية.",
+          whatIsIt: "تحدث متلازمة انقطاع التنفس الانسدادي أثناء النوم نتيجة انسداد متكرر في مجرى الهواء العلوي خلال النوم، مما يسبب توقف التنفس لعشر ثوانٍ أو أكثر. ويؤدي كل انقطاع إلى استيقاظ دقيق ونقص في الأكسجين يرهق القلب والدماغ.",
+          alerts: [
+            "شخير مرتفع ومنتظم يتخلله توقف في التنفس يلاحظه المحيطون بالمريض.",
+            "الاستيقاظ المفاجئ مع شعور بالاختناق أو جفاف الفم أو تكرار التبول الليلي.",
+            "إرهاق شديد صباحاً، صداع عند الاستيقاظ، نعاس أثناء القيادة أو ارتفاع ضغط الدم."
+          ],
+          diagNews: "يتم التشخيص بسهولة تامة في المنزل عبر جهاز تخطيط التنفس الليلي (Polygraphie ventilatoire)، وهو جهاز صغير وخفيف يسجل تدفق الهواء وحركات التنفس ونسبة الأكسجين ونبض القلب أثناء نومك الطبيعي دون حاجة للمبيت بالمستشفى.",
+          txNews: "تتميز أجهزة الضغط الإيجابي المستمر (PPC/CPAP) الحديثة بهدوئها التام وأقنعتها المرنة المريحة مع مرطبات ذكية ومتابعة عن بُعد. كما توفر جبيرة تقديم الفك السفلي المصممة خصيصاً بديلاً فعالاً في الحالات الخفيفة إلى المتوسطة.",
+          tips: [
+            "الحفاظ على وزن صحي، حيث إن إنقاص الوزن ولو بنسبة معتدلة يقلل بشكل واضح من انقطاعات التنفس.",
+            "تجنب المنومات والمهدئات مساءً لأنها تزيد من ارتخاء عضلات الحلق.",
+            "النوم على الجانب بدلاً من النوم على الظهر."
+          ]
+        }
+      },
+      {
+        id: 4,
+        category: 'diseases',
+        headerGradient: 'from-rose-600 to-red-500',
+        badgeBg: 'bg-rose-100 text-rose-800',
+        fr: {
+          catLabel: 'Maladies respiratoires',
+          title: "4. La BPCO (Bronchopneumopathie Chronique Obstructive)",
+          subtitle: "Dépistage précoce par spirométrie, double et triple thérapie inhalée en un seul dispositif et réhabilitation.",
+          whatIsIt: "La BPCO est une maladie respiratoire chronique caractérisée par un rétrécissement progressif et permanent des bronches et une destruction des alvéoles pulmonaires (emphysème), liée dans plus de 85 % des cas au tabagisme actif ou passif.",
+          alerts: [
+            "Toux matinale quotidienne avec crachats (« toux du fumeur ») souvent banalisée à tort.",
+            "Essoufflement progressif à l'effort (montée d'escaliers, marche rapide) s'aggravant au fil des années.",
+            "Bronchites hivernales fréquentes ou longues à guérir."
+          ],
+          diagNews: "La spirométrie au cabinet est l'examen indispensable : elle confirme le diagnostic avant même l'apparition d'un handicap respiratoire majeur et mesure précisément le degré d'obstruction bronchique (VEMS) ainsi que la capacité de diffusion pulmonaire.",
+          txNews: "L'arrêt du tabac est la première mesure vitale. Sur le plan médicamenteux, les nouveaux inhalateurs combinent deux ou trois molécules complémentaires (double bronchodilatation LABA/LAMA ou triple thérapie en une seule prise quotidienne), complétés par la réhabilitation respiratoire et les vaccinations (grippe, pneumocoque, VRS).",
+          tips: [
+            "Arrêter le tabac immédiatement : c'est le seul moyen de stopper le déclin accéléré du souffle.",
+            "Pratiquer une activité physique régulière adaptée (marche quotidienne) pour entretenir les muscles respiratoires.",
+            "Mettre à jour ses vaccins contre la grippe, le pneumocoque et les infections virales respiratoires."
+          ]
+        },
+        ar: {
+          catLabel: 'أمراض الجهاز التنفسي',
+          title: "4. الانسداد الرئوي المزمن (BPCO)",
+          subtitle: "الكشف المبكر بقياس التنفس، العلاج الثلاثي الموحد في بخاخ واحد وإعادة التأهيل التنفسي.",
+          whatIsIt: "الانسداد الرئوي المزمن هو مرض تنفسي مزمن يتسم بتضيق تدريجي ودائم في القصبات الهوائية وتلف في الحويصلات الرئوية، ويرتبط في أكثر من 85% من الحالات بالتدخين المباشر أو السلبي.",
+          alerts: [
+            "سعال صباحي يومي مصحوب ببلغم غالباً ما يتم إهماله باعتباره سعالاً عادياً للمدخن.",
+            "ضيق تدريجي في التنفس أثناء المجهود (صعود الدرج أو المشي السريع) يزداد مع الوقت.",
+            "تكرار التهابات القصبات في فصل الشتاء وطول مدة التعافي منها."
+          ],
+          diagNews: "يُعد فحص قياس التنفس (Spirométrie) بالعيادة الخطوة الأساسية لتأكيد التشخيص مبكراً قبل تدهور القدرة التنفسية، وتحديد درجة انسداد القصبات بدقة.",
+          txNews: "يُعتبر الإقلاع عن التدخين العلاج الأساسي الأول. وتوفر البخاخات الحديثة دمج دواءين أو ثلاثة أدوية موسعة ومضادة للالتهاب في بخاخ واحد يومي، مدعومة بإعادة التأهيل التنفسي والتلقيحات الوقائية (الإنفلونزا، المكورات الرئوية).",
+          tips: [
+            "التوقف الفوري عن التدخين لأنه الوسيلة الوحيدة لإيقاف التدهور السريع لوظائف الرئة.",
+            "ممارسة المشي والنشاط البدني المنتظم لتقوية عضلات التنفس وتحسين القدرة على المجهود.",
+            "الالتزام بالتطعيمات الموسمية للوقاية من نوبات التفاقم الحادة."
+          ]
+        }
+      },
+      {
+        id: 5,
+        category: 'exams',
+        headerGradient: 'from-emerald-600 to-teal-500',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        fr: {
+          catLabel: 'Examens & Techniques modernes',
+          title: "5. Les Explorations Fonctionnelles Respiratoires (EFR)",
+          subtitle: "Spirométrie moderne, test de réversibilité, pléthysmographie, diffusion du CO (DLCO) et mesure du FeNO.",
+          whatIsIt: "Les Explorations Fonctionnelles Respiratoires (EFR) regroupent un ensemble d'examens indolores et non invasifs permettant de mesurer avec précision le fonctionnement des poumons et des bronches : combien d'air ils contiennent et à quelle vitesse cet air circule.",
+          alerts: [
+            "Indiquées devant tout essoufflement inexpliqué, toux chronique ou sifflements respiratoires.",
+            "Indispensables pour diagnostiquer et suivre l'asthme, la BPCO ou les pneumopathies interstitielles.",
+            "Réalisées également en bilan pré-opératoire ou chez les fumeurs et anciens fumeurs."
+          ],
+          diagNews: "Les systèmes modernes d'EFR offrent une précision numérique instantanée : spirométrie avec boucle débit-volume et test aux bronchodilatateurs, pléthysmographie corporelle (volumes pulmonaires totaux), mesure de la diffusion alvéolo-capillaire du monoxyde de carbone (DLCO) et analyse de l'inflammation bronchique (FeNO).",
+          txNews: "Grâce aux résultats chiffrés des EFR, le pneumologue ajuste au plus juste les doses de traitement inhalé, vérifie l'efficacité d'une thérapie et évite aussi bien le sous-traitement que la surmédication.",
+          tips: [
+            "Porter des vêtements souples et confortables le jour de l'examen.",
+            "Éviter de fumer le jour du test et ne pas prendre un repas trop copieux juste avant.",
+            "Demander avant le rendez-vous s'il faut suspendre temporairement votre bronchodilatateur."
+          ]
+        },
+        ar: {
+          catLabel: 'الفحوصات والتقنيات الحديثة',
+          title: "5. فحوصات وظائف التنفس (EFR وقياس التنفس الحديث)",
+          subtitle: "قياس السعة وتدفق الهواء، اختبار الاستجابة للموسعات، قياس الانتشار الرئوي وقياس التهاب القصبات (FeNO).",
+          whatIsIt: "فحوصات وظائف التنفس هي مجموعة اختبارات غير مؤلمة ودقيقة تقيس كفاءة الرئتين والقصبات الهوائية: كمية الهواء التي تستوعبها الرئتان وسرعة خروج الهواء أثناء الزفير.",
+          alerts: [
+            "تُجرى عند وجود ضيق تنفس غير مفسر أو سعال مزمن أو صفير صدري.",
+            "ضرورية لتشخيص ومتابعة الربو والانسداد الرئوي المزمن وأمراض نسيج الرئة.",
+            "تُطلب أيضاً قبل العمليات الجراحية أو لتقييم صحة الرئة لدى المدخنين."
+          ],
+          diagNews: "تعتمد أجهزة قياس التنفس الحديثة على تحليل رقمي فوري يشمل منحنى التدفق والحجم، اختبار الاستجابة لموسعات القصبات، قياس الحجم الرئوي الكلي، وقياس تبادل الغازات (DLCO) مع قياس التهاب القصبات (FeNO).",
+          txNews: "تساعد الأرقام الدقيقة الناتجة عن الفحص الطبيب على تعديل جرعات الأدوية المستنشقة بدقة وتقييم فعالية العلاج وتفادي الإفراط أو النقص في الجرعات.",
+          tips: [
+            "ارتداء ملابس مريحة وواسعة يوم إجراء الفحص.",
+            "تجنب التدخين في يوم الفحص وعدم تناول وجبة دسمة قبله مباشرة.",
+            "الاستفسار مسبقاً عما إذا كان يجب إيقاف البخاخ الموسع مؤقتاً قبل الفحص."
+          ]
+        }
+      },
+      {
+        id: 6,
+        category: 'exams',
+        headerGradient: 'from-amber-500 to-orange-600',
+        badgeBg: 'bg-amber-100 text-amber-900',
+        fr: {
+          catLabel: 'Examens & Techniques modernes',
+          title: "6. L'Endoscopie Bronchique (Fibroscopie)",
+          subtitle: "Fibroscopie souple haute définition sous anesthésie locale confortable et écho-endoscopie bronchique (EBUS).",
+          whatIsIt: "L'endoscopie bronchique (fibroscopie) est un examen permettant d'observer directement l'intérieur de la trachée et des bronches à l'aide d'un tube très fin et souple muni d'une caméra miniature et d'une lumière froide.",
+          alerts: [
+            "Exploration d'une toux persistante inexpliquée ou d'un crachat sanglant (hémoptysie).",
+            "Analyse d'une anomalie découverte sur une radiographie ou un scanner thoracique.",
+            "Recherche d'une infection profonde (lavage broncho-alvéolaire) ou ablation d'un corps étranger."
+          ],
+          diagNews: "Les vidéo-fibroscopes souples de dernière génération offrent une image haute définition et un diamètre ultra-fin. Lorsqu'il faut explorer des ganglions situés à proximité des bronches, l'écho-endoscopie bronchique (EBUS) permet des prélèvements guidés par échographie sans chirurgie.",
+          txNews: "L'examen se déroule sous anesthésie locale soigneuse de la gorge et des voies aériennes (avec sédation légère si nécessaire) pour un confort maximal. Les prélèvements ciblés permettent un diagnostic rapide et un traitement parfaitement adapté.",
+          tips: [
+            "Rester strictement à jeun (ni nourriture, ni boisson, ni tabac) pendant les 6 heures précédant l'examen.",
+            "Signaler tout traitement anticoagulant ou antiagrégant plaquettaire (aspirine, etc.) lors de la programmation.",
+            "Attendre 2 heures après l'examen avant de boire ou manger, le temps que l'anesthésie locale se dissipe."
+          ]
+        },
+        ar: {
+          catLabel: 'الفحوصات والتقنيات الحديثة',
+          title: "6. تنظير القصبات الهوائية (الفيبروسكوبي)",
+          subtitle: "المنظار المرن عالي الدقة تحت تخدير موضعي مريح والتنظير بالموجات فوق الصوتية (EBUS).",
+          whatIsIt: "تنظير القصبات الهوائية هو فحص طبي يتيح رؤية جدار القصبة الهوائية والشعب الهوائية من الداخل مباشرة بواسطة أنبوب رفيع ومرن مزود بكاميرا دقيقة وإضاءة باردة.",
+          alerts: [
+            "فحص سعال مزمن غير مفسر أو وجود دم في البلغم.",
+            "تقييم صورة غير طبيعية ظهرت في الأشعة أو الماسح الضوئي (Scanner) للصدر.",
+            "أخذ عينات مخبرية لتشخيص التهاب رئوي عميق أو إزالة جسم غريب."
+          ],
+          diagNews: "تتميز المناظير المرنة الحديثة بقطرها الدقيق وجودة صورتها عالية الوضوح. وعند الحاجة لفحص العقد اللمفاوية المجاورة للقصبات، تتيح تقنية الإيكو-تنظير القصبي (EBUS) أخذ عينات موجهة بالموجات فوق الصوتية دون جراحة.",
+          txNews: "يُجرى الفحص تحت تخدير موضعي دقيق للحلق والمسالك التنفسية (مع مهدئ خفيف عند الحاجة) لضمان راحة المريض، وتساعد العينات الدقيقة على وضع العلاج الأنسب بسرعة.",
+          tips: [
+            "الصيام التام عن الأكل والشرب والتدخين لمدة 6 ساعات قبل موعد الفحص.",
+            "إبلاغ الطبيب مسبقاً في حال تناول أدوية مسيلة للدم أو الأسبرين.",
+            "الانتظار ساعتين بعد الفحص قبل الأكل أو الشرب حتى يزول مفعول التخدير الموضعي للحلق."
+          ]
+        }
+      },
+      {
+        id: 7,
+        category: 'exams',
+        headerGradient: 'from-cyan-600 to-sky-700',
+        badgeBg: 'bg-cyan-100 text-cyan-800',
+        fr: {
+          catLabel: 'Examens & Techniques modernes',
+          title: "7. Dépistage Précoce du Cancer du Poumon & Nodule",
+          subtitle: "Scanner thoracique faible dose (Low-Dose CT), bilan moléculaire et avancées majeures de l'immunothérapie.",
+          whatIsIt: "Un nodule pulmonaire est une petite tache arrondie observée sur une imagerie thoracique : la grande majorité sont bénins (cicatrice infectieuse, granulome), mais certains nécessitent une surveillance ou une exploration rapide pour dépister un cancer bronchique à un stade très précoce.",
+          alerts: [
+            "Fumeurs ou anciens fumeurs de plus de 50 ans, même en l'absence de tout symptôme.",
+            "Apparition ou modification d'une toux habituelle, crachats teintés de sang, essoufflement récent.",
+            "Douleur thoracique persistante, voix enrouée durable ou amaigrissement inexpliqué."
+          ],
+          diagNews: "Le scanner thoracique faible dose (Low-Dose CT) permet de détecter des nodules millimétriques avec une irradiation très réduite. En cas de lésion suspecte, le TEP-scanner, la biopsie guidée et le séquençage moléculaire complet des biomarqueurs orientent avec précision la stratégie.",
+          txNews: "Les progrès thérapeutiques récents sont considérables : chirurgie mini-invasive conservatrice, radiothérapie stéréotaxique de haute précision, thérapies ciblées orales (agissant sur des anomalies génétiques spécifiques) et immunothérapie stimulant les défenses immunitaires du patient.",
+          tips: [
+            "Parler du dépistage par scanner faible dose à votre pneumologue si vous fumez ou avez fumé pendant de longues années.",
+            "Conserver précieusement tous vos anciens scanners pour comparer l'évolution d'un nodule.",
+            "Arrêter le tabac à tout moment améliore le pronostic et la tolérance de tous les traitements."
+          ]
+        },
+        ar: {
+          catLabel: 'الفحوصات والتقنيات الحديثة',
+          title: "7. الكشف المبكر عن سرطان الرئة والعقيدات الرئوية",
+          subtitle: "الماسح الضوئي منخفض الجرعة (Low-Dose CT)، التحليل الجزيئي وثورة العلاجات المناعية والموجهة.",
+          whatIsIt: "العقيدة الرئوية هي بقعة صغيرة مستديرة تظهر في أشعة الصدر؛ معظمها حميد ناتج عن التهاب قديم، لكن بعضها يتطلب متابعة دقيقة أو فحصاً مبكراً لاكتشاف أي ورم رئوي في مراحله الأولى القابلة للشفاء.",
+          alerts: [
+            "المدخنون أو المدخنون السابقون فوق سن 50 عاماً حتى في غياب أي أعراض.",
+            "تغير في طبيعة السعال المعتاد أو ظهور دم في البلغم أو ضيق تنفس حديث.",
+            "ألم مستمر في الصدر أو بحة صوت طويلة أو نقص غير مفسر في الوزن."
+          ],
+          diagNews: "يتيح الماسح الضوئي للصدر منخفض الجرعة (Low-Dose CT) اكتشاف العقيدات الدقيقة بأقل نسبة إشعاع. وعند اللزوم، يوفر التصوير المقطعي بالإصدار البوزيتروني (PET-Scan) والتحليل الجزيئي للطفرات الجينية تشخيصاً دقيقاً للغاية.",
+          txNews: "شهدت العلاجات قفزة نوعية تشمل الجراحة طفيفة التوغل، العلاج الإشعاعي عالي الدقة، العلاجات الموجهة عن طريق الفم، والعلاج المناعي الذي يحفز مناعة الجسم لمحاربة الخلايا المريضة بفعالية أكبر.",
+          tips: [
+            "استشارة طبيب الرئة حول فحص الكشف المبكر إذا كنت مدخناً حالياً أو سابقاً.",
+            "الاحتفاظ بجميع صور الأشعة السابقة لمقارنة أي تغير في حجم العقيدة الرئوية.",
+            "الإقلاع عن التدخين في أي مرحلة يحسن صحة الرئتين ونتائج العلاج."
+          ]
+        }
+      },
+      {
+        id: 8,
+        category: 'diseases',
+        headerGradient: 'from-teal-600 to-emerald-600',
+        badgeBg: 'bg-teal-100 text-teal-800',
+        fr: {
+          catLabel: 'Maladies respiratoires',
+          title: "8. La Tuberculose Pulmonaire : Diagnostic Rapide & Guérison",
+          subtitle: "Tests moléculaires rapides (PCR GeneXpert), protocoles thérapeutiques efficaces et suivi jusqu'à la guérison.",
+          whatIsIt: "La tuberculose pulmonaire est une infection bactérienne curable due au bacille de Koch. Elle se transmet par voie aérienne lors de la toux d'une personne malade non encore traitée, et se guérit complètement grâce à un traitement bien suivi.",
+          alerts: [
+            "Toux persistante durant plus de 2 à 3 semaines, parfois accompagnée de crachats.",
+            "Fièvre modérée en fin de journée, sueurs nocturnes abondantes mouillant les draps.",
+            "Perte d'appétit, amaigrissement progressif et fatigue inhabituelle."
+          ],
+          diagNews: "En complément de la radiographie pulmonaire et de l'examen microscopique des crachats, les tests moléculaires rapides par PCR (type GeneXpert) détectent l'ADN du bacille en quelques heures et vérifient immédiatement sa sensibilité aux antibiotiques.",
+          txNews: "Le traitement repose sur une association d'antibiotiques antituberculeux standardisés pris quotidiennement pendant 6 mois (parfois adaptés selon la localisation). Dès les premières semaines de traitement régulier, la contagiosité chute fortement et les symptômes régressent.",
+          tips: [
+            "Prendre les comprimés chaque jour à heure fixe, le matin à jeun, sans jamais interrompre avant la fin des 6 mois.",
+            "Porter un masque et bien aérer la pièce durant les 2 à 3 premières semaines de traitement pour protéger l'entourage.",
+            "Faire dépister les personnes vivant sous le même toit selon les recommandations du médecin."
+          ]
+        },
+        ar: {
+          catLabel: 'أمراض الجهاز التنفسي',
+          title: "8. السل الرئوي: التشخيص السريع والشفاء التام",
+          subtitle: "الفحوصات الجزيئية السريعة (PCR GeneXpert)، البروتوكول العلاجي الفعال وأهمية الالتزام حتى الشفاء.",
+          whatIsIt: "السل الرئوي هو عدوى بكتيرية قابلة للشفاء التام تسببها عصية كوخ، وتنتقل عبر الهواء عند سعال شخص مصاب لم يبدأ العلاج بعد. وبفضل العلاج المنتظم، يتم الشفاء الكامل بإذن الله.",
+          alerts: [
+            "سعال مستمر لأكثر من أسبوعين إلى ثلاثة أسابيع مع أو بدون بلغم.",
+            "ارتفاع طفيف في الحرارة مساءً وتعرق ليلي غزير.",
+            "فقدان الشهية ونقص تدريجي في الوزن وإرهاق غير معتاد."
+          ],
+          diagNews: "إلى جانب صورة الصدر وفحص البلغم، تتيح الفحوصات الجزيئية السريعة (PCR GeneXpert) اكتشاف البكتيريا خلال ساعات قليلة والتأكد الفوري من استجابتها للمضادات الحيوية.",
+          txNews: "يعتمد العلاج على مضادات حيوية مدمجة تُؤخذ يومياً لمدة 6 أشهر وفق بروتوكول دقيق. وبعد الأسابيع الأولى من الانتظام في العلاج، تنخفض العدوى بشكل كبير وتتحسن الأعراض تدريجياً.",
+          tips: [
+            "تناول الأدوية يومياً بانتظام صباحاً على معدة فارغة وعدم إيقافها قبل إتمام المدة الكاملة.",
+            "ارتداء الكمامة وتهوية الغرفة جيداً خلال الأسابيع الأولى لحماية أفراد الأسرة.",
+            "فحص المخالطين المقربين وفق توجيهات الطبيب المعالج."
+          ]
+        }
+      },
+      {
+        id: 9,
+        category: 'prevention',
+        headerGradient: 'from-blue-600 to-indigo-600',
+        badgeBg: 'bg-blue-100 text-blue-800',
+        fr: {
+          catLabel: 'Prévention & Traitements',
+          title: "9. Toux Chronique & Infections Respiratoires",
+          subtitle: "Exploration méthodique d'une toux > 8 semaines, bon usage des antibiotiques et récupération post-infectieuse.",
+          whatIsIt: "La toux est un réflexe naturel de défense des voies aériennes. Lorsqu'elle dure plus de 8 semaines chez l'adulte (ou 4 semaines chez l'enfant), on parle de toux chronique : elle nécessite une recherche méthodique de sa cause plutôt que la prise répétée de sirops.",
+          alerts: [
+            "Toux persistant au-delà de 3 à 8 semaines après un épisode viral ou sans cause apparente.",
+            "Fièvre élevée persistante, essoufflement au repos, douleur thoracique ou crachats sanglants.",
+            "Toux accompagnée de brûlures d'estomac, d'écoulement nasal arrière ou survenant sous certains médicaments (IEC)."
+          ],
+          diagNews: "L'exploration moderne recherche les causes les plus fréquentes de toux chronique : asthme ou toux équivalent d'asthme (EFR + FeNO), rhinite/sinusite chronique avec jetage postérieur, reflux gastro-œsophagien, hyperréactivité bronchique post-infectieuse (post-COVID, coqueluche) ou cause médicamenteuse.",
+          txNews: "La majorité des bronchites aiguës étant virales, les antibiotiques sont inutiles et préservés pour les pneumonies bactériennes confirmées. Le traitement ciblé de la cause identifiée (inhalateur anti-inflammatoire, traitement nasal ou anti-reflux) permet de faire disparaître la toux durablement.",
+          tips: [
+            "Éviter l'automédication par sirops antitussifs ou antibiotiques sans examen médical.",
+            "Bien s'hydrater et humidifier l'air ambiant en cas d'irritation pharyngée.",
+            "Consulter rapidement en cas de fièvre persistante ou de gêne respiratoire après une grippe ou un COVID."
+          ]
+        },
+        ar: {
+          catLabel: 'الوقاية والعلاجات',
+          title: "9. السعال المزمن والتهابات الجهاز التنفسي",
+          subtitle: "التشخيص المنهجي للسعال المستمر، الاستخدام الرشيد للمضادات الحيوية والتعافي بعد العدوى.",
+          whatIsIt: "السعال هو رد فعل دفاعي طبيعي لتنظيف المسالك الهوائية، ولكن عندما يستمر لأكثر من 8 أسابيع لدى الكبار (أو 4 أسابيع لدى الأطفال) يُسمى سعالاً مزمناً ويتطلب البحث الدقيق عن سببه بدلاً من الاكتفاء بالمهدئات.",
+          alerts: [
+            "استمرار السعال لأكثر من 3 إلى 8 أسابيع بعد نزلة برد أو دون سبب واضح.",
+            "ارتفاع مستمر في الحرارة أو ضيق تنفس أثناء الراحة أو ألم في الصدر أو بلغم مدمم.",
+            "سعال مصحوب بحرقة في المعدة أو سيلان أنفي خلفي أو بعد بدء دواء جديد لضغط الدم."
+          ],
+          diagNews: "يركز الفحص الحديث على الأسباب الأكثر شيوعاً للسعال المزمن: الربو السعالي (قياس التنفس وFeNO)، التهاب الأنف والجيوب الأنفية، الارتجاع المعدي المريئي، أو فرط تحسس القصبات بعد العدوى الفيروسية (مثل ما بعد كوفيد).",
+          txNews: "معظم التهابات القصبات الحادة تكون فيروسية ولا تحتاج لمضادات حيوية، حيث تُحفظ المضادات للالتهابات الرئوية البكتيرية المؤكدة. وعند علاج السبب الحقيقي يختفي السعال نهائياً.",
+          tips: [
+            "تجنب تناول المضادات الحيوية أو أدوية السعال عشوائياً دون فحص طبي.",
+            "شرب الماء بانتظام وترطيب هواء الغرفة لتخفيف تهيج الحلق.",
+            "مراجعة الطبيب عند استمرار الحمى أو ضيق التنفس بعد الإنفلونزا أو العدوى التنفسية."
+          ]
+        }
+      },
+      {
+        id: 10,
+        category: 'prevention',
+        headerGradient: 'from-emerald-600 to-lime-600',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        fr: {
+          catLabel: 'Prévention & Traitements',
+          title: "10. Sevrage Tabagique & Santé Respiratoire",
+          subtitle: "Bénéfices immédiats sur le souffle, substitution nicotinique combinée et nouveaux traitements d'aide au sevrage.",
+          whatIsIt: "Le tabagisme (cigarettes, chicha, tabac chauffé) provoque une inflammation permanente des bronches et détruit progressivement les alvéoles pulmonaires. Il n'est jamais trop tard pour arrêter : les poumons commencent à se régénérer dès les premières heures.",
+          alerts: [
+            "Essoufflement précoce à l'effort, toux matinale, infections bronchiques à répétition.",
+            "Envies impérieuses (craving) au réveil ou en situation de stress : signe d'une dépendance nicotinique physique facile à soulager médicalement.",
+            "Forte consommation (> 15–20 ans) justifiant un bilan du souffle (EFR) et un dépistage thoracique."
+          ],
+          diagNews: "Lors de la consultation de sevrage, le pneumologue évalue le niveau de dépendance physique et comportementale, mesure le monoxyde de carbone (CO) expiré et réalise un bilan respiratoire (EFR) pour objectiver l'état du souffle.",
+          txNews: "Les stratégies validées combinent souvent deux formes de substituts nicotiniques (patch diffuseur continu + gommes ou pastilles à action rapide) ou des traitements médicamenteux spécifiques sur ordonnance (comme la varénicline ou la cytisine selon disponibilité) qui suppriment le manque sans prise de poids excessive.",
+          tips: [
+            "Fixer une date d'arrêt précise avec votre médecin et adapter le dosage des substituts pour ne ressentir aucun manque.",
+            "Remplacer les rituels liés à la cigarette (café, pauses) par de nouvelles habitudes et une hydratation régulière.",
+            "En cas de rechute ponctuelle, ne pas se décourager : chaque tentative rapproche du succès définitif."
+          ]
+        },
+        ar: {
+          catLabel: 'الوقاية والعلاجات',
+          title: "10. الإقلاع عن التدخين وصحة الجهاز التنفسي",
+          subtitle: "فوائد فورية على التنفس، بدائل النيكوتين المدمجة والعلاجات الحديثة للإقلاع دون زيادة مفرطة في الوزن.",
+          whatIsIt: "يسبب التدخين بجميع أشكاله (السجائر، الشيشة، التبغ المسخن) التهاباً دائماً في القصبات وتدميراً تدريجياً للحويصلات الرئوية. ولا يفوت الأوان أبداً للإقلاع، إذ يبدأ الجسم في التعافي منذ الساعات الأولى للتوقف.",
+          alerts: [
+            "ضيق التنفس المبكر أثناء المجهود، السعال الصباحي وتكرار التهابات القصبات.",
+            "الرغبة الملحة في التدخين فور الاستيقاظ أو عند التوتر، وهي علامة على التبعية الجسدية للنيكوتين.",
+            "التدخين لسنوات طويلة يستدعي إجراء فحص وظائف التنفس (EFR) وفحص وقائي للصدر."
+          ],
+          diagNews: "يقوم الطبيب بتقييم درجة التبعية الجسدية والسلوكية للنيكوتين، وقياس نسبة أول أكسيد الكربون في هواء الزفير مع فحص وظائف التنفس لتقييم حالة الرئتين بدقة.",
+          txNews: "تعتمد البروتوكولات الطبية الحديثة على الجمع بين بدائل النيكوتين (لصقات ممتدة المفعول مع علكة أو أقراص سريعة المفعول) أو أدوية مخصصة بوصفة طبية تخفف أعراض الانسحاب وتساعد على الإقلاع المريح.",
+          tips: [
+            "تحديد يوم واضح للإقلاع مع الطبيب وضبط الجرعة المناسبة لتفادي التوتر أو الرغبة الملحة.",
+            "تغيير العادات المرتبطة بالتدخين كشرب القهوة والاهتمام بشرب الماء والمشي اليومي.",
+            "عدم الاستسلام في حال حدوث هفوة، فكل محاولة تقرّبك من النجاح النهائي."
+          ]
+        }
+      }
+    ];
+
+    /**
+     * Bascule instantanément entre Français (LTR) et Arabe (RTL).
+     */
+    function toggleLanguage() {
+      currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const htmlEl = document.documentElement;
+      const dict = UI_TEXT[currentLang];
+
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.title = dict.page_title;
+
+      const toggleLabel = document.getElementById('lang-toggle-label');
+      if (toggleLabel) toggleLabel.textContent = dict.lang_toggle_label;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const searchInput = document.getElementById('sheet-search');
+      if (searchInput) searchInput.placeholder = dict.search_placeholder;
+
+      const rdvName = document.getElementById('rdv-name');
+      if (rdvName) rdvName.placeholder = dict.placeholder_name;
+
+      const rdvAge = document.getElementById('rdv-age');
+      if (rdvAge) rdvAge.placeholder = dict.placeholder_age;
+
+      const rdvSlot = document.getElementById('rdv-slot');
+      if (rdvSlot) rdvSlot.placeholder = dict.placeholder_slot;
+
+      populateReasonSelect(dict.reasons);
+      renderExpertiseCards();
+      renderCategoryFilters();
+      renderSheetsGrid();
+
+      if (activeModalSheetIndex !== null) {
+        openSheetModal(activeModalSheetIndex);
+      }
+    }
+
+    /**
+     * Met à jour les motifs de consultation dans le formulaire WhatsApp.
+     */
+    function populateReasonSelect(reasons) {
+      const select = document.getElementById('rdv-reason');
+      if (!select) return;
+      const prevIdx = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+      select.innerHTML = '';
+      reasons.forEach((reason, idx) => {
+        const opt = document.createElement('option');
+        opt.value = reason;
+        opt.textContent = reason;
+        if (idx === prevIdx) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    /**
+     * Affiche les 6 cartes colorées du plateau technique.
+     */
+    function renderExpertiseCards() {
+      const container = document.getElementById('specialties-grid');
+      if (!container) return;
+      const dict = UI_TEXT[currentLang];
+      container.innerHTML = '';
+
+      EXPERTISE_CARDS.forEach((cardData) => {
+        const content = cardData[currentLang];
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl border-2 ${cardData.border} overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between`;
+
+        const topBar = document.createElement('div');
+        topBar.className = `h-2 w-full bg-gradient-to-r ${cardData.accent}`;
+
+        const body = document.createElement('div');
+        body.className = 'p-6 space-y-3 flex-1';
+
+        const badge = document.createElement('span');
+        badge.className = `inline-block px-3 py-1 rounded-full text-xs font-extrabold ${cardData.badgeBg}`;
+        badge.textContent = content.tag;
+
+        const title = document.createElement('h3');
+        title.className = 'text-lg sm:text-xl font-extrabold text-brand-text leading-snug';
+        title.textContent = content.title;
+
+        const desc = document.createElement('p');
+        desc.className = 'text-sm sm:text-[15px] text-brand-muted leading-relaxed';
+        desc.textContent = content.desc;
+
+        body.appendChild(badge);
+        body.appendChild(title);
+        body.appendChild(desc);
+
+        const footer = document.createElement('div');
+        footer.className = 'px-6 pb-5';
+
+        const linkBtn = document.createElement('button');
+        linkBtn.type = 'button';
+        linkBtn.onclick = () => openSheetModal(cardData.sheetIndex);
+        linkBtn.className = 'inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-azure hover:text-brand-azureDark cursor-pointer';
+        linkBtn.textContent = dict.read_sheet_btn + (currentLang === 'ar' ? ' ←' : ' →');
+
+        footer.appendChild(linkBtn);
+
+        card.appendChild(topBar);
+        card.appendChild(body);
+        card.appendChild(footer);
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Affiche les boutons de filtre par catégorie pour les 10 fiches patients.
+     */
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      if (!container) return;
+      const cats = UI_TEXT[currentLang].categories;
+      container.innerHTML = '';
+
+      cats.forEach((cat) => {
+        const isActive = cat.id === selectedCategory;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedCategory = cat.id;
+          renderCategoryFilters();
+          renderSheetsGrid();
+        };
+        btn.className = isActive
+          ? 'px-4 py-2 rounded-xl bg-brand-azure text-white font-bold text-sm shadow-2xs cursor-pointer transition'
+          : 'px-4 py-2 rounded-xl bg-brand-soft hover:bg-sky-50 text-brand-text border border-brand-border font-semibold text-sm cursor-pointer transition';
+        btn.textContent = cat.label;
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Filtre les fiches par mot-clé.
+     */
+    function handleSheetSearch(value) {
+      searchQuery = value.trim().toLowerCase();
+      renderSheetsGrid();
+    }
+
+    /**
+     * Affiche la grille des fiches patients avec en-têtes colorés joviaux.
+     */
+    function renderSheetsGrid() {
+      const grid = document.getElementById('sheets-cards-grid');
+      const emptyMsg = document.getElementById('no-sheets-msg');
+      if (!grid || !emptyMsg) return;
+
+      const dict = UI_TEXT[currentLang];
+      grid.innerHTML = '';
+
+      const filtered = PATIENT_SHEETS.map((sheet, index) => ({ sheet, index })).filter(({ sheet }) => {
+        const matchesCat = selectedCategory === 'all' || sheet.category === selectedCategory;
+        if (!matchesCat) return false;
+        if (!searchQuery) return true;
+
+        const c = sheet[currentLang];
+        const haystack = [c.title, c.subtitle, c.whatIsIt, c.diagNews, c.txNews].join(' ').toLowerCase();
+        return haystack.includes(searchQuery);
+      });
+
+      if (filtered.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+      emptyMsg.classList.add('hidden');
+
+      filtered.forEach(({ sheet, index }) => {
+        const content = sheet[currentLang];
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-brand-border shadow-xs hover:shadow-lg transition overflow-hidden flex flex-col justify-between';
+
+        // En-tête coloré jovial distinct pour chaque fiche
+        const header = document.createElement('div');
+        header.className = `bg-gradient-to-r ${sheet.headerGradient} px-5 py-4 text-white space-y-1.5`;
+
+        const catBadge = document.createElement('span');
+        catBadge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold';
+        catBadge.textContent = content.catLabel;
+
+        const title = document.createElement('h3');
+        title.className = 'text-lg sm:text-xl font-extrabold leading-snug';
+        title.textContent = content.title;
+
+        header.appendChild(catBadge);
+        header.appendChild(title);
+
+        // Résumé & aperçu des nouveautés
+        const body = document.createElement('div');
+        body.className = 'p-5 space-y-3 flex-1';
+
+        const subtitle = document.createElement('p');
+        subtitle.className = 'text-sm sm:text-[15px] text-brand-muted leading-relaxed';
+        subtitle.textContent = content.subtitle;
+
+        const newsPill = document.createElement('div');
+        newsPill.className = 'p-3 rounded-xl bg-brand-soft border border-brand-border text-xs sm:text-sm text-brand-text';
+        newsPill.textContent = content.txNews.slice(0, 130) + '...';
+
+        body.appendChild(subtitle);
+        body.appendChild(newsPill);
+
+        // Bouton d'ouverture de la fiche complète
+        const footer = document.createElement('div');
+        footer.className = 'px-5 pb-5';
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.onclick = () => openSheetModal(index);
+        openBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-soft hover:bg-sky-50 text-brand-azureDark border border-sky-200 font-bold text-sm transition cursor-pointer';
+        openBtn.textContent = dict.read_sheet_btn + (currentLang === 'ar' ? ' ←' : ' →');
+
+        footer.appendChild(openBtn);
+
+        card.appendChild(header);
+        card.appendChild(body);
+        card.appendChild(footer);
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * Ouvre la modale d'une fiche patient détaillée (prête à lire ou imprimer).
+     */
+    function openSheetModal(index) {
+      if (index < 0 || index >= PATIENT_SHEETS.length) return;
+      activeModalSheetIndex = index;
+
+      const sheet = PATIENT_SHEETS[index];
+      const content = sheet[currentLang];
+      const isAr = currentLang === 'ar';
+
+      const modal = document.getElementById('printable-sheet-modal');
+      const banner = document.getElementById('modal-sheet-banner');
+      const catEl = document.getElementById('modal-sheet-category');
+      const titleEl = document.getElementById('modal-sheet-title');
+      const subEl = document.getElementById('modal-sheet-subtitle');
+      const bodyEl = document.getElementById('modal-sheet-body');
+
+      if (!modal || !banner || !bodyEl) return;
+
+      banner.className = `px-6 py-6 sm:px-8 sm:py-7 text-white relative bg-gradient-to-r ${sheet.headerGradient}`;
+      catEl.textContent = content.catLabel;
+      titleEl.textContent = content.title;
+      subEl.textContent = content.subtitle;
+
+      const blocks = [
+        {
+          heading: isAr ? "1. ما هي هذه الحالة؟" : "1. Qu'est-ce que c'est ?",
+          border: 'border-sky-200 bg-sky-50/40',
+          titleColor: 'text-sky-900',
+          text: content.whatIsIt
+        },
+        {
+          heading: isAr ? "2. العلامات المنبهة ومتى تستشير؟" : "2. Signes d'alerte & quand consulter",
+          border: 'border-rose-200 bg-rose-50/40',
+          titleColor: 'text-rose-900',
+          bullets: content.alerts
+        },
+        {
+          heading: isAr ? "3. المستجدات الحديثة في التشخيص" : "3. Nouveautés diagnostiques",
+          border: 'border-amber-200 bg-amber-50/40',
+          titleColor: 'text-amber-900',
+          text: content.diagNews
+        },
+        {
+          heading: isAr ? "4. المستجدات الحديثة في العلاج" : "4. Nouveautés thérapeutiques",
+          border: 'border-emerald-200 bg-emerald-50/40',
+          titleColor: 'text-emerald-900',
+          text: content.txNews
+        },
+        {
+          heading: isAr ? "5. نصائح عملية للحياة اليومية" : "5. Conseils pratiques au quotidien",
+          border: 'border-orange-200 bg-orange-50/40',
+          titleColor: 'text-orange-900',
+          bullets: content.tips
+        }
+      ];
+
+      bodyEl.innerHTML = '';
+      blocks.forEach((blk) => {
+        const box = document.createElement('div');
+        box.className = `rounded-2xl border ${blk.border} p-5 space-y-2.5`;
+
+        const h4 = document.createElement('h4');
+        h4.className = `text-lg font-extrabold ${blk.titleColor}`;
+        h4.textContent = blk.heading;
+        box.appendChild(h4);
+
+        if (blk.text) {
+          const p = document.createElement('p');
+          p.className = 'text-base text-brand-text leading-relaxed';
+          p.textContent = blk.text;
+          box.appendChild(p);
+        }
+
+        if (blk.bullets) {
+          const ul = document.createElement('ul');
+          ul.className = 'space-y-2 text-base text-brand-text';
+          blk.bullets.forEach((item) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5 leading-relaxed';
+            const dot = document.createElement('span');
+            dot.className = 'w-2 h-2 rounded-full bg-brand-azure mt-2.5 shrink-0';
+            const span = document.createElement('span');
+            span.textContent = item;
+            li.appendChild(dot);
+            li.appendChild(span);
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        }
+
+        bodyEl.appendChild(box);
+      });
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Ferme la modale de fiche patient.
+     */
+    function closeSheetModal() {
+      const modal = document.getElementById('printable-sheet-modal');
+      if (modal) modal.classList.add('hidden');
+      activeModalSheetIndex = null;
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Copie l'adresse du cabinet dans le presse-papiers.
+     */
+    function copyPracticeAddress() {
+      const dict = UI_TEXT[currentLang];
+      const feedback = document.getElementById('copy-feedback');
+
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = dict.addr_full;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (feedback) {
+          feedback.textContent = dict.addr_copied;
+          feedback.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = dict.addr_full;
+          feedback.classList.remove('hidden');
+        }
+      }
+    }
+
+    /**
+     * Génère automatiquement le message WhatsApp structuré (FR ou AR) et ouvre WhatsApp directement vers le 06 68 11 27 46.
+     */
+    function sendToProfessorWhatsApp(event) {
+      event.preventDefault();
+      const dict = UI_TEXT[currentLang];
+
+      const statusRadio = document.querySelector('input[name="patientStatus"]:checked');
+      const isReturning = statusRadio && statusRadio.value === 'returning';
+      const name = document.getElementById('rdv-name').value.trim();
+      const age = document.getElementById('rdv-age').value.trim();
+      const reason = document.getElementById('rdv-reason').value;
+      const slot = document.getElementById('rdv-slot').value.trim();
+
+      let message = '';
+      if (currentLang === 'ar') {
+        const statusLabel = isReturning ? 'مريض سابق (متابعة)' : 'مريض جديد';
+        message = [
+          "السلام عليكم البروفيسور ياسر الغرباوي،",
+          "أرغب في حجز موعد بالعيادة:",
+          `• الصفة: ${statusLabel}`,
+          `• الاسم الكامل: ${name}`,
+          `• العمر / الفئة: ${age}`,
+          `• سبب الاستشارة: ${reason}`,
+          slot ? `• التوقيت المفضل: ${slot}` : null,
+          "شكراً جزيلاً في انتظار تأكيدكم."
+        ].filter(Boolean).join("\n");
+      } else {
+        const statusLabel = isReturning ? 'Ancien patient (suivi)' : 'Nouveau patient';
+        message = [
+          "Bonjour Pr Yasser Gharbaoui,",
+          "Je souhaite prendre rendez-vous au cabinet :",
+          `• Statut : ${statusLabel}`,
+          `• Patient : ${name}`,
+          `• Âge / Profil : ${age}`,
+          `• Motif : ${reason}`,
+          slot ? `• Créneau souhaité : ${slot}` : null,
+          "Merci par avance pour votre confirmation selon votre agenda."
+        ].filter(Boolean).join("\n");
+      }
+
+      const previewBox = document.getElementById('wa-preview-box');
+      const previewText = document.getElementById('wa-preview-text');
+      const copyStatus = document.getElementById('wa-copy-status');
+
+      if (previewText) previewText.textContent = message;
+      if (copyStatus) copyStatus.classList.add('hidden');
+      if (previewBox) previewBox.classList.remove('hidden');
+
+      const waUrl = `https://wa.me/212668112746?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * Copie le message WhatsApp préparé dans le presse-papiers.
+     */
+    function copyWhatsAppMessage() {
+      const dict = UI_TEXT[currentLang];
+      const previewText = document.getElementById('wa-preview-text');
+      const copyStatus = document.getElementById('wa-copy-status');
+      if (!previewText) return;
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = previewText.textContent;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'absolute';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        if (copyStatus) {
+          copyStatus.textContent = dict.wa_copied_ok;
+          copyStatus.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (copyStatus) {
+          copyStatus.textContent = previewText.textContent;
+          copyStatus.classList.remove('hidden');
+        }
+      }
+    }
+
+    // Fermeture de la modale avec la touche Échap
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeModalSheetIndex !== null) {
+        closeSheetModal();
+      }
+    });
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
