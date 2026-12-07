@@ -152,19 +152,12 @@
       </nav>
 
       <!-- Sélecteur immédiat Français | العربية -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          id="lang-toggle-btn"
-          type="button"
-          onclick="toggleLanguage()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-50 to-amber-50 hover:from-sky-100 hover:to-amber-100 text-brand-text border border-sky-300 font-bold text-sm sm:text-base transition cursor-pointer shadow-2xs"
-          aria-label="Basculer entre Français et Arabe"
-        >
-          <svg class="w-4 h-4 text-brand-azure" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-          </svg>
-          <span id="lang-toggle-label">Français | العربية</span>
-        </button>
+      <!-- Sélecteur 4 langues : FR | العربية | EN | ES -->
+      <div class="flex items-center gap-1 p-1 rounded-xl bg-brand-soft border border-sky-200 shrink-0" role="group" aria-label="Sélecteur de langue">
+        <button id="lang-btn-fr" type="button" onclick="setLanguage('fr')" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer">FR</button>
+        <button id="lang-btn-ar" type="button" onclick="setLanguage('ar')" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer">العربية</button>
+        <button id="lang-btn-en" type="button" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer">EN</button>
+        <button id="lang-btn-es" type="button" onclick="setLanguage('es')" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer">ES</button>
       </div>
     </div>
 
@@ -951,7 +944,203 @@
           "فحص ما بعد التدخين والمساعدة على الإقلاع",
           "استشارة متخصصة أخرى"
         ]
-      }
+      },
+   en: {
+        page_title: "Pulmonology & Allergology Practice — Prof. Yasser Gharbaoui | Rabat",
+        lang_toggle_label: "FR | العربية | EN | ES",
+        top_location: "Imm. Saada, Rue Beyrouth, City Center, Rabat",
+        top_no_secretary: "Direct appointment with Prof. Gharbaoui via WhatsApp (no front desk)",
+        brand_name: "Pulmonology & Allergology Practice",
+        brand_doctor: "Prof. Yasser Gharbaoui — Rabat",
+        nav_expertise: "Clinical Services",
+        nav_sheets: "Patient Info Sheets (10)",
+        nav_appointment: "WhatsApp Appt & Access",
+        nav_expertise_short: "Services",
+        nav_sheets_short: "10 Patient Sheets",
+        nav_appointment_short: "WhatsApp Appt",
+        hero_badge: "Pulmonology • Allergology • Sleep — Adults & Children",
+        hero_title: "Pulmonology & Allergology Practice",
+        doctor_name: "Prof. Yasser Gharbaoui",
+        doctor_role_1: "Specialist in Respiratory Diseases & Allergology (Adults & Children)",
+        city_badge: "Rabat • City Center",
+        doctor_cred_1: "Assistant Professor of Higher Education",
+        doctor_cred_2: "Former Chief Medical Officer in Military Hospitals",
+        doctor_cred_3: "Former Resident at Hôtel-Dieu Hospital – Paris V",
+        hero_intro: "Modern, attentive and patient-centered care for adult and pediatric respiratory and allergic conditions, featuring 10 educational patient sheets covering current diagnostic and treatment advances.",
+        cta_book_wa: "Book via WhatsApp",
+        cta_sheets: "Explore 10 Patient Sheets",
+        direct_mode_title: "Appointment Organization (No On-Site Receptionist)",
+        direct_mode_desc: "The practice operates without an on-site receptionist: calls to the landline (05 37 70 70 75) are automatically forwarded to Prof. Gharbaoui's mobile (06 68 11 27 46). For a fast appointment, send your request directly on his WhatsApp so he can confirm a slot according to his schedule.",
+        mobile_direct_lbl: "Direct Mobile",
+        fixe_transfer_lbl: "Landline (Auto-Forward)",
+        addr_label: "Practice Address — Rabat",
+        copy_addr_btn: "Copy address",
+        addr_copied: "Address copied to clipboard.",
+        addr_full: "Imm. Saada, Rue Beyrouth, Entrance 3, 6th floor, Apt 316, City Center, Rabat, Morocco",
+        floor_badge: "Entrance 3 • 6th floor • Apt 316",
+        open_gmaps: "Google Maps Directions",
+        spec_kicker: "Clinical equipment & care",
+        spec_title: "Practice Procedures & Assessments",
+        spec_subtitle: "Specialized adult and pediatric consultations, complete allergy workups, lung function and sleep testing.",
+        sheets_kicker: "Patient Education Hub • Medical Updates",
+        sheets_title: "10 Patient Information Sheets",
+        sheets_subtitle: "Click any sheet to read clear explanations, modern diagnostic tools and current treatments. Each sheet can be read in multiple languages and printed.",
+        search_label: "Search patient sheets",
+        search_placeholder: "Search (asthma, sleep, PFT, smoking...)",
+        no_sheets_found: "No sheet matches your search. Try another keyword.",
+        read_sheet_btn: "Read full sheet",
+        print_sheet_btn: "Print sheet",
+        modal_doctor_header: "Pulmonology & Allergology Practice — Prof. Yasser Gharbaoui (Rabat)",
+        modal_rdv_cta: "Book via WhatsApp about this topic",
+        close_btn: "Close",
+        appt_kicker: "Direct contact with Prof. Gharbaoui",
+        appt_title: "Book an Appointment Directly with Prof. Gharbaoui",
+        appt_subtitle: "No front desk at the practice: your request goes straight to the Professor's personal WhatsApp so he can confirm the exact time according to his schedule.",
+        wa_form_header: "WhatsApp Appointment Request Form",
+        wa_form_sub: "Fill in these 4 fields: your message is prepared automatically and opens in Prof. Gharbaoui's WhatsApp.",
+        label_status: "You are: *",
+        status_new: "New patient",
+        status_returning: "Returning patient (follow-up)",
+        label_name: "Patient full name *",
+        placeholder_name: "e.g. Karim Benali",
+        label_age: "Age / Adult or Child *",
+        placeholder_age: "e.g. Adult 42 yrs or Child 7 yrs",
+        label_reason: "Reason for consultation *",
+        label_slot: "Preferred time slot (days / time of day / relative urgency)",
+        placeholder_slot: "e.g. Weekday mornings, or as soon as possible...",
+        submit_wa_btn: "Send my request on WhatsApp to Prof. Gharbaoui",
+        call_mobile_btn: "Call Mobile:",
+        call_fixe_btn: "Call Landline:",
+        wa_preview_title: "Prepared message for Prof. Gharbaoui",
+        copy_msg_btn: "Copy message",
+        wa_copied_ok: "Message copied! You can also paste it directly into WhatsApp.",
+        contact_card_title: "Direct Lines & Contact Details",
+        wa_direct_label: "Prof. Gharbaoui's Personal WhatsApp & Mobile",
+        wa_direct_note: "Ideal for new appointment requests and returning patient follow-up.",
+        fixe_label: "Practice Landline (Automatic Call Forwarding)",
+        fixe_transfer_note: "Because there is no receptionist at the practice, every call to 05 37 70 70 75 is automatically forwarded to Prof. Gharbaoui's mobile.",
+        email_label: "Email address",
+        address_label_2: "Practice location in Rabat",
+        floating_wa_btn: "WhatsApp Appt",
+        footer_sub: "Prof. Yasser Gharbaoui • Imm. Saada, Rue Beyrouth, Entrance 3, 6th floor, Apt 316, City Center, Rabat",
+        disclaimer_title: "Important medical notice",
+        disclaimer_body: "The 10 educational sheets on this website are provided for patient information to help understand respiratory conditions and medical advances. They do not replace an individualized medical consultation. In case of acute respiratory distress or severe chest pain, seek emergency care immediately.",
+        categories: [
+          { id: 'all', label: 'All sheets (10)' },
+          { id: 'diseases', label: 'Respiratory diseases' },
+          { id: 'sleep_allergy', label: 'Sleep & Allergies' },
+          { id: 'exams', label: 'Tests & Modern techniques' },
+          { id: 'prevention', label: 'Prevention & Treatments' }
+        ],
+        reasons: [
+          "Pulmonology consultation (Adult / Child)",
+          "Asthma / Allergology & Skin prick tests",
+          "Sleep apnea / Home sleep study (polygraphy)",
+          "Pulmonary function tests (PFT / Spirometry)",
+          "Bronchoscopy",
+          "Chronic cough / COPD",
+          "Post-smoking check-up & Smoking cessation",
+          "Other specialist opinion"
+        ]
+      },
+      es: {
+        page_title: "Consulta de Neumología y Alergología — Prof. Yasser Gharbaoui | Rabat",
+        lang_toggle_label: "FR | العربية | EN | ES",
+        top_location: "Imm. Saada, Rue Beyrouth, Centro Ciudad, Rabat",
+        top_no_secretary: "Cita directa con el Prof. Gharbaoui por WhatsApp (sin secretaría)",
+        brand_name: "Consulta de Neumología y Alergología",
+        brand_doctor: "Prof. Yasser Gharbaoui — Rabat",
+        nav_expertise: "Servicios y Pruebas",
+        nav_sheets: "Fichas para Pacientes (10)",
+        nav_appointment: "Cita WhatsApp y Acceso",
+        nav_expertise_short: "Servicios",
+        nav_sheets_short: "10 Fichas",
+        nav_appointment_short: "Cita WhatsApp",
+        hero_badge: "Neumología • Alergología • Sueño — Adultos y Niños",
+        hero_title: "Consulta de Neumología y Alergología",
+        doctor_name: "Prof. Yasser Gharbaoui",
+        doctor_role_1: "Especialista en Enfermedades Respiratorias y Alergología (Adultos y Niños)",
+        city_badge: "Rabat • Centro",
+        doctor_cred_1: "Profesor Asistente de Enseñanza Superior",
+        doctor_cred_2: "Ex-Médico Comandante de Hospitales Militares",
+        doctor_cred_3: "Ex-Interno del Hospital Hôtel-Dieu – París V",
+        hero_intro: "Atención moderna, cercana y humana para las enfermedades respiratorias y alérgicas de adultos y niños, con 10 fichas educativas completas sobre los avances diagnósticos y terapéuticos actuales.",
+        cta_book_wa: "Pedir cita por WhatsApp",
+        cta_sheets: "Explorar las 10 Fichas",
+        direct_mode_title: "Organización de Citas (Sin secretaría presencial)",
+        direct_mode_desc: "La consulta funciona sin secretaría presencial: las llamadas al fijo (05 37 70 70 75) se desvían automáticamente al móvil del Prof. Gharbaoui (06 68 11 27 46). Para una cita rápida, envíe su solicitud directamente por WhatsApp para que confirme la hora según su agenda.",
+        mobile_direct_lbl: "Móvil Directo",
+        fixe_transfer_lbl: "Fijo (Desvío auto.)",
+        addr_label: "Dirección de la Consulta — Rabat",
+        copy_addr_btn: "Copiar dirección",
+        addr_copied: "Dirección copiada al portapapeles.",
+        addr_full: "Imm. Saada, Rue Beyrouth, Entrada 3, 6.ª planta, Apto. 316, Centro Ciudad, Rabat, Marruecos",
+        floor_badge: "Entrada 3 • 6.ª planta • Apto. 316",
+        open_gmaps: "Cómo llegar en Google Maps",
+        spec_kicker: "Equipamiento y atención médica",
+        spec_title: "Pruebas y Actos de la Consulta",
+        spec_subtitle: "Consulta especializada para adultos y niños, estudio alergológico completo, pruebas respiratorias y del sueño.",
+        sheets_kicker: "Educación al Paciente • Novedades Médicas",
+        sheets_title: "10 Fichas Educativas para Pacientes",
+        sheets_subtitle: "Pulse en una ficha para ver explicaciones claras, nuevas técnicas diagnósticas y tratamientos actuales. Cada ficha puede leerse en varios idiomas e imprimirse.",
+        search_label: "Buscar una ficha",
+        search_placeholder: "Buscar (asma, sueño, espirometría, tabaco...)",
+        no_sheets_found: "Ninguna ficha coincide con su búsqueda. Pruebe con otra palabra clave.",
+        read_sheet_btn: "Leer ficha completa",
+        print_sheet_btn: "Imprimir ficha",
+        modal_doctor_header: "Consulta de Neumología y Alergología — Prof. Yasser Gharbaoui (Rabat)",
+        modal_rdv_cta: "Pedir cita por WhatsApp sobre este tema",
+        close_btn: "Cerrar",
+        appt_kicker: "Contacto directo con el Prof. Gharbaoui",
+        appt_title: "Pedir Cita Directamente con el Prof. Gharbaoui",
+        appt_subtitle: "Sin secretaría en la consulta: su solicitud llega directamente al WhatsApp personal del Profesor para confirmar la hora exacta según su agenda.",
+        wa_form_header: "Formulario de Solicitud de Cita por WhatsApp",
+        wa_form_sub: "Complete estos 4 campos: su mensaje se prepara automáticamente y se abre en el WhatsApp del Prof. Gharbaoui.",
+        label_status: "Usted es: *",
+        status_new: "Paciente nuevo",
+        status_returning: "Paciente habitual (seguimiento)",
+        label_name: "Nombre y apellidos del paciente *",
+        placeholder_name: "Ej.: Karim Benali",
+        label_age: "Edad / Adulto o Niño *",
+        placeholder_age: "Ej.: Adulto 42 años o Niño 7 años",
+        label_reason: "Motivo de consulta *",
+        label_slot: "Horario deseado (días / franja horaria / urgencia relativa)",
+        placeholder_slot: "Ej.: Mañanas entre semana, o lo antes posible...",
+        submit_wa_btn: "Enviar mi solicitud por WhatsApp al Prof. Gharbaoui",
+        call_mobile_btn: "Llamar al Móvil:",
+        call_fixe_btn: "Llamar al Fijo:",
+        wa_preview_title: "Mensaje preparado para el Prof. Gharbaoui",
+        copy_msg_btn: "Copiar mensaje",
+        wa_copied_ok: "¡Mensaje copiado! También puede pegarlo directamente en WhatsApp.",
+        contact_card_title: "Líneas Directas y Datos de Contacto",
+        wa_direct_label: "WhatsApp y Móvil personal del Prof. Gharbaoui",
+        wa_direct_note: "Ideal para nuevas citas y seguimiento de pacientes habituales.",
+        fixe_label: "Teléfono fijo de la consulta (Desvío automático)",
+        fixe_transfer_note: "Al no haber secretaría presencial, toda llamada al 05 37 70 70 75 se desvía automáticamente al móvil del Prof. Gharbaoui.",
+        email_label: "Correo electrónico",
+        address_label_2: "Ubicación de la consulta en Rabat",
+        floating_wa_btn: "Cita WhatsApp",
+        footer_sub: "Prof. Yasser Gharbaoui • Imm. Saada, Rue Beyrouth, Entrada 3, 6.ª planta, Apto. 316, Centro Ciudad, Rabat",
+        disclaimer_title: "Aviso médico importante",
+        disclaimer_body: "Las 10 fichas educativas de este sitio tienen fines informativos para ayudar a los pacientes a comprender las enfermedades respiratorias y los avances médicos. No sustituyen una consulta médica individualizada. Ante dificultad respiratoria aguda o dolor torácico intenso, acuda de inmediato a urgencias.",
+        categories: [
+          { id: 'all', label: 'Todas las fichas (10)' },
+          { id: 'diseases', label: 'Enfermedades respiratorias' },
+          { id: 'sleep_allergy', label: 'Sueño y Alergias' },
+          { id: 'exams', label: 'Pruebas y Técnicas modernas' },
+          { id: 'prevention', label: 'Prevención y Tratamientos' }
+        ],
+        reasons: [
+          "Consulta de neumología (Adulto / Niño)",
+          "Asma / Alergología y Pruebas cutáneas",
+          "Apnea del sueño / Poligrafía nocturna",
+          "Pruebas de función pulmonar (EFR / Espirometría)",
+          "Broncoscopia",
+          "Tos crónica / EPOC",
+          "Revisión post-tabaco y Tabaquismo",
+          "Otra opinión especializada"
+        ]
+      }   
     };
 
     /**
@@ -972,8 +1161,18 @@
           tag: 'كبار وأطفال',
           title: 'استشارات أمراض الرئة للكبار والأطفال',
           desc: 'رعاية شاملة لأمراض القصبات والرئتين والغشاء البلوري، السعال المستمر، ضيق التنفس والمتابعة التنفسية الدقيقة.'
-        }
-      },
+        },
+en: {
+          tag: 'Adults & Children',
+          title: 'Adult & Pediatric Pulmonology Consultation',
+          desc: 'Comprehensive management of respiratory diseases, chronic cough, shortness of breath, and detailed breathing follow-up.'
+        },
+        es: {
+          tag: 'Adultos y Niños',
+          title: 'Consulta de Neumología Adultos y Pediátrica',
+          desc: 'Manejo integral de patologías respiratorias, tos crónica, disnea y seguimiento respiratorio detallado.'
+        },
+},
       {
         accent: 'from-orange-500 to-amber-500',
         border: 'border-orange-200',
@@ -988,7 +1187,17 @@
           tag: 'الحساسية',
           title: 'الحساسية واختبارات الجلد (Prick-Tests)',
           desc: 'تحديد دقيق لمسببات الحساسية التنفسية (عث الغبار، حبوب اللقاح، الفطريات، الحيوانات) والعلاج المناعي الحديث.'
-        }
+        },
+       en: {
+          tag: 'Allergology',
+          title: 'Allergology & Skin Prick-Tests',
+          desc: 'Accurate identification of respiratory allergens (mites, pollens, molds, pets) and modern immunotherapy.'
+        },
+        es: {
+          tag: 'Alergología',
+          title: 'Alergología y Pruebas Cutáneas (Prick-Test)',
+          desc: 'Identificación precisa de alérgenos respiratorios (ácaros, pólenes, mohos, mascotas) e inmunoterapia moderna.'
+        } 
       },
       {
         accent: 'from-emerald-500 to-teal-600',
@@ -1004,7 +1213,17 @@
           tag: 'قياس التنفس',
           title: 'قياس التنفس وفحوصات وظائف الرئة (EFR)',
           desc: 'قياس غير مؤلم لسعة الرئتين وتدفق الهواء، اختبار استجابة القصبات، متابعة الربو والكشف المبكر عن الانسداد الرئوي.'
-        }
+        },
+        en: {
+          tag: 'Breathing Measurement',
+          title: 'Spirometry & Lung Function Tests',
+          desc: 'Painless measurement of airflows and lung volumes, asthma/COPD diagnosis, and early detection of airway obstruction.'
+        },
+        es: {
+          tag: 'Medición del Soplo',
+          title: 'Espirometría y Pruebas Funcionales Respiratorias',
+          desc: 'Medición indolora de flujos y volúmenes pulmonares, diagnóstico de asma/EPOC y detección precoz de obstrucción bronquial.'
+        },
       },
       {
         accent: 'from-indigo-500 to-sky-600',
@@ -1020,6 +1239,16 @@
           tag: 'طب النوم',
           title: 'تخطيط التنفس الليلي أثناء النوم (بالمنزل)',
           desc: 'تسجيل ليلي مريح في المنزل لتشخيص متلازمة انقطاع التنفس أثناء النوم وضبط العلاج المناسب.'
+        },
+        en: {
+          tag: 'Sleep Medicine',
+          title: 'Sleep Ventilatory Polygraphy (Outpatient)',
+          desc: 'Comfortable nighttime recording at home to diagnose sleep apnea, monitor breathing during sleep, and adjust treatment.'
+        },
+        es: {
+          tag: 'Medicina del Sueño',
+          title: 'Poligrafía Ventilatoria del Sueño (Ambulatoria)',
+          desc: 'Registro nocturno cómodo en casa para diagnosticar la apnea del sueño, vigilar la respiración nocturna y ajustar el tratamiento.'
         }
       },
       {
@@ -1036,9 +1265,18 @@
           tag: 'التنظير',
           title: 'تنظير القصبات الهوائية (الفيبروسكوبي)',
           desc: 'فحص بصري عالي الدقة للمسالك الهوائية وأخذ عينات موجهة في مصحة شريكة وفق أعلى معايير السلامة والراحة.'
-        }
-      },
-      {
+        },
+en: {
+          tag: 'Endoscopy',
+          title: 'Bronchial Endoscopy (Bronchoscopy)',
+          desc: 'High-definition visual exploration of the bronchi for diagnostic sampling and targeted care under strict safety and comfort standards.'
+        },
+        es: {
+          tag: 'Endoscopia',
+          title: 'Endoscopia Bronquial (Fibroscopia)',
+          desc: 'Exploración visual de alta definición de los bronquios para toma de muestras diagnósticas y atención dirigida con máxima seguridad y confort.'
+        },
+      
         accent: 'from-amber-500 to-yellow-500',
         border: 'border-amber-200',
         badgeBg: 'bg-amber-100 text-amber-900',
@@ -1052,9 +1290,19 @@
           tag: 'الوقاية والتنفس',
           title: 'فحص ما بعد التدخين والمساعدة على الإقلاع',
           desc: 'مرافقة طبية مخصصة للإقلاع النهائي عن التدخين، الكشف المبكر عن تأثيرات التبغ واستعادة كفاءة التنفس.'
+        },
+      en: {
+          tag: 'Prevention & Breathing',
+          title: 'Post-Tobacco Checkup & Smoking Cessation',
+          desc: 'Personalized support to quit smoking, assess respiratory impact after tobacco exposure, and restore breathing capacity.'
+        },
+        es: {
+          tag: 'Prevención y Respiración',
+          title: 'Chequeo Post-Tabaco y Deshabituación Tabáquica',
+          desc: 'Acompañamiento personalizado para dejar de fumar, evaluar el impacto respiratorio tras el tabaco y recuperar la capacidad respiratoria.'
         }
-      }
-    ];
+        }
+      ];
 
     /**
      * BIBLIOTHÈQUE COMPLÈTE DES 10 FICHES D'ENSEIGNEMENT PATIENTS (Bilingues FR / AR avec nouveautés diagnostiques et thérapeutiques).
@@ -1100,6 +1348,42 @@
             "مراجعة طريقة استعمال البخاخ (أو غرفة الاستنشاق للأطفال) خلال كل زيارة طبية.",
             "علاج حساسية الأنف المصاحبة لأن استقرار الأنف ينعكس مباشرة على استقرار القصبات."
           ]
+        },
+        en: {
+          catLabel: 'Respiratory Diseases',
+          title: '1. Asthma (Adults and Children)',
+          subtitle: 'Lasting control of airway inflammation and modern therapeutic strategy',
+          whatIsIt: 'Asthma is a chronic inflammatory disease of the bronchi that makes them overly sensitive and narrows the airways.',
+          alerts: [
+            'Shortness of breath, wheezing in the chest, or cough—especially at night or early in the morning',
+            'Need to use a reliever inhaler more often, or a feeling that asthma is limiting daily activities',
+            'Emergency: difficulty speaking or walking, blue lips/fingernails, or little relief after taking reliever medication'
+          ],
+          diagNews: 'Today, alongside spirometry, FeNO measurement helps assess eosinophilic airway inflammation and guide treatment.',
+          txNews: 'International guidelines recommend anti-inflammatory controller therapy rather than short-acting bronchodilators alone.',
+          tips: [
+            'Never stop controller treatment on your own, even when symptoms disappear completely',
+            'Have your inhaler technique checked regularly (with a spacer for children) at every medical visit',
+            'Treat associated allergic rhinitis or reflux, which directly affects bronchial stability'
+          ]
+        },
+        es: {
+          catLabel: 'Enfermedades Respiratorias',
+          title: '1. Asma (Adultos y Niños)',
+          subtitle: 'Control duradero de la inflamación bronquial y estrategia terapéutica moderna',
+          whatIsIt: 'El asma es una enfermedad inflamatoria crónica de los bronquios que aumenta su sensibilidad y estrecha el paso del aire.',
+          alerts: [
+            'Falta de aire, silbidos en el pecho o tos, especialmente por la noche o de madrugada',
+            'Necesidad más frecuente del inhalador de rescate o sensación de que el asma limita las actividades diarias',
+            'Urgencia: dificultad para hablar o caminar, labios o uñas azulados, o poca mejoría tras el inhalador de rescate'
+          ],
+          diagNews: 'Hoy en día, además de la espirometría, la medición del FeNO ayuda a evaluar la inflamación eosinofílica y orientar el tratamiento.',
+          txNews: 'Las guías internacionales recomiendan un tratamiento controlador antiinflamatorio en lugar de broncodilatadores de acción corta solos.',
+          tips: [
+            'Nunca suspendas el tratamiento de mantenimiento por tu cuenta, incluso si desaparecen los síntomas',
+            'Revisa con frecuencia la técnica de inhalación (con cámara espaciadora en niños) en cada consulta médica',
+            'Trata de forma paralela la rinitis alérgica o el reflujo, ya que influyen directamente en la estabilidad bronquial'
+          ]
         }
       },
       {
@@ -1141,6 +1425,42 @@
             "تهوية غرفة النوم يومياً واستعمال أغطية مضادة لعث الغبار وغسل المفروشات بماء ساخن.",
             "غسل الأنف يومياً بمحلول ملحي لإزالة مسببات الحساسية العالقة.",
             "تجنب التدخين ومعطرات الجو المهيجة للأغشية التنفسية."
+          ]
+        },
+        en: {
+          catLabel: 'Sleep & Allergy',
+          title: '2. Respiratory Allergies & Allergic Rhinitis',
+          subtitle: 'Identifying triggers and lasting relief from nasal and bronchial symptoms',
+          whatIsIt: 'An exaggerated immune response of the nasal mucosa and airways to allergens such as house dust mites, pollen, molds, or pet dander.',
+          alerts: [
+            'Frequent sneezing, clear runny nose, or persistent nasal congestion—especially in the morning or indoors',
+            'Itchy eyes, nose, or throat, often accompanied by poor sleep or daytime fatigue',
+            'Worsening asthma symptoms, wheezing, or sinus pressure that does not improve'
+          ],
+          diagNews: 'Targeted skin prick tests and specific IgE blood tests help pinpoint exact triggers rather than guessing.',
+          txNews: 'Modern intranasal corticosteroids and second-generation antihistamines—and allergen immunotherapy when indicated—provide effective, long-term control.',
+          tips: [
+            'Use allergen-proof pillow/mattress covers and wash bedding regularly in hot water (60°C)',
+            'Ventilate indoor spaces daily and use saline nasal rinses to clear allergens and irritants',
+            'Avoid tobacco smoke, strong incense, and room sprays that irritate the respiratory lining'
+          ]
+        },
+        es: {
+          catLabel: 'Sueño y Alergia',
+          title: '2. Alergias Respiratorias y Rinitis Alérgica',
+          subtitle: 'Identificación de desencadenantes y alivio duradero de los síntomas nasales y bronquiales',
+          whatIsIt: 'Una respuesta inmunitaria exagerada de la mucosa nasal y las vías respiratorias frente a alérgenos como ácaros, pólenes, mohos o epitelios de mascotas.',
+          alerts: [
+            'Estornudos frecuentes, secreción nasal acuosa o congestión nasal persistente, sobre todo por la mañana o en interiores',
+            'Picor en ojos, nariz o garganta, a menudo asociado a mal descanso nocturno o cansancio diurno',
+            'Empeoramiento de los síntomas de asma, silbidos en el pecho o presión sinusal que no cede'
+          ],
+          diagNews: 'Las pruebas cutáneas dirigidas y la determinación de IgE específica permiten identificar con precisión los desencadenantes.',
+          txNews: 'Los corticoides nasales modernos y los antihistamínicos de segunda generación —junto con la inmunoterapia cuando está indicada— ofrecen un control eficaz y duradero.',
+          tips: [
+            'Utiliza fundas antiácaros en almohadas y colchones y lava la ropa de cama con frecuencia con agua caliente (60 °C)',
+            'Ventila las estancias a diario y realiza lavados nasales con suero fisiológico para arrastrar alérgenos e irritantes',
+            'Evita el humo del tabaco, el incienso intenso y los ambientadores que irritan la mucosa respiratoria'
           ]
         }
       },
@@ -1184,6 +1504,42 @@
             "تجنب المنومات والمهدئات مساءً لأنها تزيد من ارتخاء عضلات الحلق.",
             "النوم على الجانب بدلاً من النوم على الظهر."
           ]
+        },
+        en: {
+          catLabel: 'Sleep & Allergy',
+          title: '3. Obstructive Sleep Apnea (OSA)',
+          subtitle: 'Restorative sleep, cardiovascular protection, and CPAP / mandibular advancement therapy',
+          whatIsIt: 'Repeated episodes of partial or complete upper airway collapse during sleep, causing micro-arousals, oxygen drops, and fragmented rest.',
+          alerts: [
+            'Loud, habitual snoring, witnessed breathing pauses or gasping/choking episodes during sleep, or nocturia',
+            'Unrefreshing sleep, morning headaches, or excessive daytime sleepiness / falling asleep unintentionally',
+            'Difficulty concentrating, irritability, or resistant high blood pressure / cardiovascular risk'
+          ],
+          diagNews: 'Home ventilatory polygraphy or polysomnography accurately measures apnea-hypopnea events and nocturnal oxygen levels.',
+          txNews: 'Modern CPAP machines are quieter, more compact, and equipped with comfort algorithms, alongside custom mandibular advancement devices and weight/positional measures when indicated.',
+          tips: [
+            'Even moderate weight loss noticeably reduces respiratory events when excess weight is involved',
+            'Avoid alcohol, sedatives, or sleeping pills in the evening as they further relax throat muscles',
+            'Try sleeping on your side rather than on your back if positional apnea is present'
+          ]
+        },
+        es: {
+          catLabel: 'Sueño y Alergia',
+          title: '3. Apnea Obstructiva del Sueño (AOS)',
+          subtitle: 'Descanso reparador, protección cardiovascular y terapia con CPAP o avance mandibular',
+          whatIsIt: 'Episodios repetidos de colapso parcial o total de la vía aérea superior durante el sueño, con microdespertares, bajadas de oxígeno y descanso fragmentado.',
+          alerts: [
+            'Ronquidos intensos y habituales, pausas respiratorias observadas o despertares con sensación de ahogo, o nicturia',
+            'Sueño poco reparador, cefaleas matutinas o somnolencia diurna excesiva / quedarse dormido con facilidad',
+            'Dificultad de concentración, irritabilidad o hipertensión arterial mal controlada / riesgo cardiovascular'
+          ],
+          diagNews: 'La poligrafía respiratoria domiciliaria o la polisomnografía permiten cuantificar con precisión las apneas/hipopneas y la oxigenación nocturna.',
+          txNews: 'Los equipos actuales de CPAP son más silenciosos y compactos con modos de confort, junto con dispositivos de avance mandibular a medida y medidas posturales o ponderales según el caso.',
+          tips: [
+            'Incluso una pérdida de peso moderada reduce claramente las apneas cuando existe exceso de peso',
+            'Evita el alcohol, los sedantes o los somníferos por la noche, ya que aumentan la relajación muscular de la garganta',
+            'Procura dormir de lado en lugar de boca arriba cuando exista componente postural'
+          ]
         }
       },
       {
@@ -1225,6 +1581,42 @@
             "التوقف الفوري عن التدخين لأنه الوسيلة الوحيدة لإيقاف التدهور السريع لوظائف الرئة.",
             "ممارسة المشي والنشاط البدني المنتظم لتقوية عضلات التنفس وتحسين القدرة على المجهود.",
             "الالتزام بالتطعيمات الموسمية للوقاية من نوبات التفاقم الحادة."
+          ]
+        },
+        en: {
+          catLabel: 'Respiratory Diseases',
+          title: '4. COPD & Chronic Bronchitis',
+          subtitle: 'Stopping lung decline early, breathing comfort, and flare-up prevention',
+          whatIsIt: 'Chronic obstructive pulmonary disease (COPD) causes persistent airflow limitation and progressive breathlessness, most often linked to tobacco or inhaled smoke/dust.',
+          alerts: [
+            'Chronic cough and sputum production, or gradually worsening shortness of breath during exertion or stairs',
+            'Frequent winter bronchitis episodes or prolonged recovery after a respiratory infection',
+            'Urgent flare-up: marked increase in breathlessness, chest tightness, or difficulty performing routine tasks'
+          ],
+          diagNews: 'Post-bronchodilator spirometry confirms airflow obstruction and stages severity, complemented by chest imaging and symptom/exacerbation assessment.',
+          txNews: 'Dual long-acting bronchodilators (LAMA/LABA)—with inhaled corticosteroids when indicated—plus annual flu, pneumococcal, and RSV/COVID vaccinations prevent exacerbations.',
+          tips: [
+            'Quitting smoking is the single most effective measure to slow lung function decline at any age',
+            'Structured pulmonary rehabilitation improves exercise tolerance, muscle strength, and daily comfort',
+            'Action plans and early care during flare-ups help avoid hospitalizations'
+          ]
+        },
+        es: {
+          catLabel: 'Enfermedades Respiratorias',
+          title: '4. EPOC y Bronquitis Crónica',
+          subtitle: 'Frenar el deterioro pulmonar a tiempo, alivio respiratorio y prevención de agudizaciones',
+          whatIsIt: 'La enfermedad pulmonar obstructiva crónica (EPOC) provoca una limitación persistente del flujo aéreo y disnea progresiva, habitualmente asociada al tabaco o a humos/polvos inhalados.',
+          alerts: [
+            'Tos crónica con expectoración o falta de aire progresiva al caminar o subir escaleras',
+            'Episodios repetidos de bronquitis en invierno o recuperación lenta tras una infección respiratoria',
+            'Agudización urgente: empeoramiento marcado de la disnea, opresión torácica o dificultad para realizar actividades habituales'
+          ],
+          diagNews: 'La espirometría postbroncodilatadora confirma la obstrucción y su gravedad, junto con la imagen torácica y la evaluación de síntomas y crisis.',
+          txNews: 'Los broncodilatadores duales de larga duración (LAMA/LABA) —con corticoides inhalados cuando están indicados— y la vacunación anual (gripe, neumococo, etc.) reducen las agudizaciones.',
+          tips: [
+            'Dejar de fumar es la medida más eficaz para frenar la pérdida de función pulmonar a cualquier edad',
+            'La rehabilitación respiratoria mejora la tolerancia al esfuerzo, la musculatura y la calidad de vida',
+            'Reconocer y tratar a tiempo los brotes ayuda a evitar ingresos hospitalarios'
           ]
         }
       },
@@ -1268,6 +1660,42 @@
             "تجنب التدخين في يوم الفحص وعدم تناول وجبة دسمة قبله مباشرة.",
             "الاستفسار مسبقاً عما إذا كان يجب إيقاف البخاخ الموسع مؤقتاً قبل الفحص."
           ]
+        },
+        en: {
+          catLabel: 'Exams & Modern Techniques',
+          title: '5. Lung Function Tests & Spirometry',
+          subtitle: 'Measuring airflow, lung volumes, and gas exchange safely and painlessly',
+          whatIsIt: 'Non-invasive breathing tests—including spirometry, bronchodilator reversibility testing, plethysmography, and diffusing capacity—that evaluate how well your lungs fill and empty.',
+          alerts: [
+            'Unexplained shortness of breath, chronic cough, or wheezing needing an accurate diagnosis',
+            'Monitoring asthma, COPD, or interstitial lung disease, or checking treatment response',
+            'Pre-operative respiratory evaluation or fitness assessment before certain procedures or exposures'
+          ],
+          diagNews: 'Modern computerized spirometers with quality-control prompts and FeNO/oscillometry add precision for early airway changes and small-airway function.',
+          txNews: 'Test results directly tailor inhaler choices and dosing, avoiding guesswork and preventing over- or under-treatment.',
+          tips: [
+            'Wear comfortable, loose-fitting clothing on the day of the test and avoid heavy meals right before',
+            'Follow instructions on temporarily withholding bronchodilator inhalers beforehand if requested by your doctor',
+            'Bring your current inhalers and recent prescription list to the appointment'
+          ]
+        },
+        es: {
+          catLabel: 'Pruebas y Técnicas Modernas',
+          title: '5. Pruebas de Función Pulmonar y Espirometría',
+          subtitle: 'Medición del flujo aéreo, volúmenes pulmonares e intercambio gaseoso de forma segura e indolora',
+          whatIsIt: 'Pruebas respiratorias no invasivas —como la espirometría, la prueba broncodilatadora, la pletismografía o la difusión— que evalúan cómo ventilan y funcionan los pulmones.',
+          alerts: [
+            'Falta de aire sin causa clara, tos crónica o sibilancias que requieren un diagnóstico preciso',
+            'Seguimiento de asma, EPOC o enfermedad pulmonar intersticial, o control de la respuesta al tratamiento',
+            'Valoración respiratoria preoperatoria o estudio ante síntomas persistentes o exposiciones laborales'
+          ],
+          diagNews: 'Los espirómetros modernos con control de calidad y pruebas complementarias como el FeNO afinan la detección de alteraciones precoces de la vía aérea.',
+          txNews: 'Los resultados permiten ajustar con precisión el tratamiento inhalado y evitar tanto el infratratamiento como el exceso de medicación.',
+          tips: [
+            'Acude con ropa cómoda y holgada el día de la prueba y evita comidas copiosas justo antes',
+            'Sigue las indicaciones sobre si suspender temporalmente algún inhalador antes de la prueba cuando tu médico lo indique',
+            'Lleva tus inhaladores actuales y la lista de medicación reciente a la consulta'
+          ]
         }
       },
       {
@@ -1309,6 +1737,42 @@
             "الصيام التام عن الأكل والشرب والتدخين لمدة 6 ساعات قبل موعد الفحص.",
             "إبلاغ الطبيب مسبقاً في حال تناول أدوية مسيلة للدم أو الأسبرين.",
             "الانتظار ساعتين بعد الفحص قبل الأكل أو الشرب حتى يزول مفعول التخدير الموضعي للحلق."
+          ]
+        },
+        en: {
+          catLabel: 'Exams & Modern Techniques',
+          title: '6. Bronchial Endoscopy (Bronchoscopy)',
+          subtitle: 'Direct airway visualization, targeted sampling, and comfort under local anesthesia',
+          whatIsIt: 'A minimally invasive procedure using a thin, flexible camera (bronchoscope) passed through the nose or mouth to examine the bronchi and take targeted samples when needed.',
+          alerts: [
+            'Persistent cough or abnormal chest imaging/CT findings requiring direct airway inspection or sampling',
+            'Coughing up blood (hemoptysis), localized wheezing, or suspected airway obstruction or infection',
+            'Need for bronchoalveolar lavage, bronchial biopsy, or targeted microbiological/cytological analysis'
+          ],
+          diagNews: 'High-definition video bronchoscopy and targeted sampling (lavage, brushing, biopsies) provide accurate diagnostic answers to guide treatment quickly.',
+          txNews: 'Local throat anesthesia and tailored comfort protocols make the exam well tolerated, allowing rapid initiation of the most appropriate therapy.',
+          tips: [
+            'Fast from food and drink—and avoid smoking—for at least 6 hours before the procedure unless instructed otherwise',
+            'Inform your doctor beforehand if you take blood thinners (anticoagulants or antiplatelets) or aspirin',
+            'Wait until local throat anesthesia has completely worn off before eating or drinking after the exam'
+          ]
+        },
+        es: {
+          catLabel: 'Pruebas y Técnicas Modernas',
+          title: '6. Endoscopia Bronquial (Broncoscopia)',
+          subtitle: 'Visualización directa de los bronquios, toma de muestras dirigidas y confort con anestesia local',
+          whatIsIt: 'Un procedimiento mínimamente invasivo mediante un endoscopio flexible y fino que permite observar los bronquios y obtener muestras dirigidas cuando es necesario.',
+          alerts: [
+            'Tos persistente o hallazgos anómalos en la radiografía o el escáner torácico que requieren estudio directo o biopsia',
+            'Expectoración con sangre (hemoptisis), sibilancias localizadas o sospecha de obstrucción o infección bronquial',
+            'Necesidad de lavado broncoalveolar, biopsia bronquial o estudio microbiológico o citológico dirigido'
+          ],
+          diagNews: 'La broncoscopia de alta definición y la toma de muestras dirigidas aportan un diagnóstico preciso para orientar el tratamiento con rapidez.',
+          txNews: 'La anestesia tópica local y los protocolos de confort permiten una buena tolerancia y facilitan instaurar cuanto antes la terapia más adecuada.',
+          tips: [
+            'Mantén el ayuno de alimentos y líquidos —y evita fumar— durante al menos 6 horas antes de la prueba, salvo indicación distinta',
+            'Avisa con antelación si tomas anticoagulantes, antiagregantes o aspirina',
+            'Espera a que desaparezca por completo el efecto de la anestesia local en la garganta antes de comer o beber tras el procedimiento'
           ]
         }
       },
@@ -1352,6 +1816,42 @@
             "الاحتفاظ بجميع صور الأشعة السابقة لمقارنة أي تغير في حجم العقيدة الرئوية.",
             "الإقلاع عن التدخين في أي مرحلة يحسن صحة الرئتين ونتائج العلاج."
           ]
+        },
+        en: {
+          catLabel: 'Exams & Modern Techniques',
+          title: '7. Chest Screening & Pulmonary Nodule Follow-Up',
+          subtitle: 'Early detection with low-dose CT and structured monitoring of lung nodules',
+          whatIsIt: 'Targeted evaluation—including low-dose chest CT screening and structured follow-up of pulmonary nodules—to detect lung abnormalities early and avoid unnecessary procedures.',
+          alerts: [
+            'Pulmonary nodule discovered on a chest X-ray or CT scan requiring risk assessment and follow-up timing',
+            'Current or former smoker aged 50 or older with significant cumulative tobacco exposure',
+            'Unexplained persistent cough, chest pain, weight loss, or hoarseness warranting prompt medical review'
+          ],
+          diagNews: 'Low-dose chest CT and standardized nodule risk guidelines (size, density, growth rate) help distinguish benign spots from lesions needing closer evaluation.',
+          txNews: 'Earlier detection opens access to more conservative, precise, and effective treatments—including targeted therapies and minimally invasive options when indicated.',
+          tips: [
+            'Ask about low-dose chest CT screening if you are a current or former smoker in an eligible age/exposure group',
+            'Keep all prior chest X-rays and CT reports/CDs so your pulmonologist can compare any change in nodule size',
+            'Diagnosing at an earlier stage greatly improves lung health outcomes and treatment success'
+          ]
+        },
+        es: {
+          catLabel: 'Pruebas y Técnicas Modernas',
+          title: '7. Cribado Torácico y Seguimiento de Nódulos Pulmonares',
+          subtitle: 'Detección precoz con TC de baja dosis y control estructurado de los nódulos pulmonares',
+          whatIsIt: 'Una evaluación dirigida —que incluye el cribado con TC torácica de baja dosis y el seguimiento protocolizado de nódulos pulmonares— para detectar alteraciones a tiempo y evitar intervenciones innecesarias.',
+          alerts: [
+            'Nódulo pulmonar detectado en una radiografía o TC de tórax que requiere valorar el riesgo y el calendario de control',
+            'Fumador actual o exfumador con exposición tabáquica acumulada relevante, especialmente a partir de los 50 años',
+            'Tos persistente sin causa clara, dolor torácico, pérdida de peso o disfonía que motivan consulta médica pronta'
+          ],
+          diagNews: 'La TC de baja dosis y los criterios estructurados de seguimiento (tamaño, densidad y crecimiento) ayudan a diferenciar hallazgos benignos de los que precisan estudio adicional.',
+          txNews: 'Detectar una lesión en fases iniciales permite acceder a tratamientos más precisos y eficaces, incluidas terapias dirigidas y técnicas mínimamente invasivas cuando están indicadas.',
+          tips: [
+            'Consulta sobre el cribado con TC de baja dosis si fumas o fumaste de forma importante',
+            'Conserva siempre tus informes e imágenes de TC o radiografías previas para comparar cualquier cambio en el nódulo',
+            'El diagnóstico precoz mejora de forma notable el pronóstico pulmonar y los resultados del tratamiento'
+          ]
         }
       },
       {
@@ -1393,6 +1893,42 @@
             "تناول الأدوية يومياً بانتظام صباحاً على معدة فارغة وعدم إيقافها قبل إتمام المدة الكاملة.",
             "ارتداء الكمامة وتهوية الغرفة جيداً خلال الأسابيع الأولى لحماية أفراد الأسرة.",
             "فحص المخالطين المقربين وفق توجيهات الطبيب المعالج."
+          ]
+        },
+        en: {
+          catLabel: 'Respiratory Diseases',
+          title: '8. Respiratory Infections, Pneumonia & Tuberculosis',
+          subtitle: 'Prompt recognition, full treatment completion, and protecting close contacts',
+          whatIsIt: 'Infections affecting the bronchi, lung tissue (pneumonia), or mycobacterial infections such as tuberculosis, requiring timely evaluation to prevent complications and transmission.',
+          alerts: [
+            'Fever, chills, productive cough, or chest pain when breathing or coughing',
+            'Shortness of breath, rapid breathing, or cough lasting more than 2 to 3 weeks',
+            'Urgent warning signs: marked difficulty breathing, confusion, bluish lips, or high fever that does not respond'
+          ],
+          diagNews: 'Chest imaging, targeted microbiological/molecular tests, and clinical scoring help confirm the cause rapidly and choose the right antimicrobial regimen.',
+          txNews: 'Targeted antibiotic or antitubercular therapy—combined with supportive care and vaccination—brings marked improvement and progressive symptom relief.',
+          tips: [
+            'Take every prescribed dose for the full duration and never stop treatment early, even after feeling better',
+            'Follow hygiene and isolation/screening steps during the first weeks to protect household members and close contacts',
+            'Keep all follow-up visits and tests as advised by your treating physician'
+          ]
+        },
+        es: {
+          catLabel: 'Enfermedades Respiratorias',
+          title: '8. Infecciones Respiratorias, Neumonía y Tuberculosis',
+          subtitle: 'Detección precoz, cumplimiento completo del tratamiento y protección del entorno',
+          whatIsIt: 'Infecciones que afectan a los bronquios, al parénquima pulmonar (neumonía) o a micobacterias como la tuberculosis, que requieren valoración oportuna para evitar complicaciones y contagio.',
+          alerts: [
+            'Fiebre, escalofríos, tos con expectoración o dolor torácico al respirar o toser',
+            'Falta de aire, respiración acelerada o tos que persiste durante más de 2 a 3 semanas',
+            'Signos de alarma urgentes: dificultad respiratoria marcada, desorientación, labios azulados o fiebre alta persistente'
+          ],
+          diagNews: 'La imagen torácica, las pruebas microbiológicas o moleculares dirigidas y la valoración clínica permiten identificar el agente causal y elegir el tratamiento adecuado.',
+          txNews: 'El tratamiento antibiótico o antituberculoso específico —junto con las medidas de soporte y vacunación— logra una mejoría notable y la resolución progresiva de los síntomas.',
+          tips: [
+            'Completa toda la duración indicada y no suspendas el tratamiento antes de tiempo aunque mejoren los síntomas',
+            'Sigue las medidas de higiene y control de contactos durante las primeras semanas para proteger a tu familia y allegados',
+            'Acude a todos los controles y pruebas de seguimiento que indique tu médico'
           ]
         }
       },
@@ -1436,6 +1972,42 @@
             "شرب الماء بانتظام وترطيب هواء الغرفة لتخفيف تهيج الحلق.",
             "مراجعة الطبيب عند استمرار الحمى أو ضيق التنفس بعد الإنفلونزا أو العدوى التنفسية."
           ]
+        },
+        en: {
+          catLabel: 'Prevention & Daily Life',
+          title: '9. Chronic & Post-Infectious Cough',
+          subtitle: 'Finding the true cause and relieving persistent cough lasting over 3–8 weeks',
+          whatIsIt: 'A cough lasting more than 3 weeks (subacute/post-infectious) or over 8 weeks (chronic), often driven by post-nasal drip/rhinitis, airway hyperreactivity, acid reflux, asthma, or certain medications.',
+          alerts: [
+            'Cough persisting beyond 3 weeks after a cold, flu, or respiratory infection, or lasting more than 8 weeks',
+            'Nighttime cough, cough after meals or lying down, or associated wheezing/shortness of breath',
+            'Red flags: coughing up blood, unexplained weight loss, night sweats, fever, or severe breathlessness'
+          ],
+          diagNews: 'Structured clinical evaluation—paired with chest imaging, spirometry, and targeted ENT or reflux review—identifies the underlying trigger rather than masking symptoms.',
+          txNews: 'Treating the true cause (such as nasal inflammation, asthma/airway sensitivity, reflux, or reviewing an ACE inhibitor) allows the cough to resolve for good.',
+          tips: [
+            'Avoid taking antibiotics or cough suppressants randomly without a medical exam',
+            'Stay well hydrated and keep indoor air comfortable to soothe throat irritation',
+            'Do not ignore lingering shortness of breath after flu or a respiratory infection'
+          ]
+        },
+        es: {
+          catLabel: 'Prevención y Vida Diaria',
+          title: '9. Tos Crónica y Tos Postinfecciosa',
+          subtitle: 'Identificar la causa real y aliviar la tos persistente de más de 3 a 8 semanas',
+          whatIsIt: 'Una tos que dura más de 3 semanas (subaguda/postinfecciosa) o más de 8 semanas (crónica), a menudo relacionada con goteo posnasal/rinitis, hiperreactividad bronquial, reflujo, asma o ciertos fármacos.',
+          alerts: [
+            'Tos que persiste más de 3 semanas tras un resfriado, gripe o infección respiratoria, o supera las 8 semanas',
+            'Tos nocturna, tras las comidas o al acostarse, o acompañada de sibilancias o falta de aire',
+            'Signos de alarma: expectoración con sangre, pérdida de peso sin causa, sudoración nocturna, fiebre o disnea intensa'
+          ],
+          diagNews: 'Una valoración clínica ordenada —junto con imagen torácica, espirometría y revisión ORL o de reflujo cuando procede— permite hallar el origen y no solo tapar el síntoma.',
+          txNews: 'Al tratar la causa de fondo (rinitis, inflamación/hiperreactividad bronquial, reflujo o ajuste de fármacos como los IECA), la tos desaparece de forma duradera.',
+          tips: [
+            'Evita tomar antibióticos o antitusígenos sin evaluación médica previa',
+            'Mantén una buena hidratación y humidifica el aire ambiental para aliviar la irritación faríngea',
+            'No pases por alto una falta de aire persistente tras la gripe o una infección respiratoria'
+          ]
         }
       },
       {
@@ -1478,6 +2050,42 @@
             "تغيير العادات المرتبطة بالتدخين كشرب القهوة والاهتمام بشرب الماء والمشي اليومي.",
             "عدم الاستسلام في حال حدوث هفوة، فكل محاولة تقرّبك من النجاح النهائي."
           ]
+        },
+        en: {
+          catLabel: 'Prevention & Daily Life',
+          title: '10. Smoking Cessation & Quitting Tobacco',
+          subtitle: 'Breathing easier, protecting heart and lungs, and overcoming cravings step by step',
+          whatIsIt: 'Medical and behavioral support to quit cigarettes, shisha/hookah, or nicotine/vape products safely, reducing respiratory inflammation, infection risk, and cardiovascular strain.',
+          alerts: [
+            'Morning smoker’s cough, phlegm, shortness of breath on exertion, or recurring bronchitis',
+            'Repeated quit attempts followed by relapse due to stress, routines, or nicotine withdrawal',
+            'Diagnosed asthma, COPD, sleep apnea, cardiovascular disease, or upcoming surgery where quitting is critical'
+          ],
+          diagNews: 'Brief assessment of dependence level, trigger situations, and lung/respiratory health helps build a realistic, personalized quit plan.',
+          txNews: 'Combination nicotine replacement therapies (patches plus gum/lozenges/inhalator) or prescription cessation medications ease withdrawal symptoms and substantially improve lasting quit rates.',
+          tips: [
+            'Prepare alternative habits for trigger moments to manage stress or sudden cravings',
+            'Keep water handy and support your routine with regular hydration and daily walking',
+            'Never view a slip or past attempt as failure—every attempt brings you closer to lasting success'
+          ]
+        },
+        es: {
+          catLabel: 'Prevención y Vida Diaria',
+          title: '10. Deshabituación Tabáquica y Dejar de Fumar',
+          subtitle: 'Respirar mejor, proteger pulmones y corazón y superar las ganas paso a paso',
+          whatIsIt: 'El acompañamiento médico y conductual para dejar el cigarrillo, la cachimba/shisha o la nicotina de forma segura, reduciendo la inflamación bronquial, las infecciones y el riesgo cardiovascular.',
+          alerts: [
+            'Tos matinal del fumador, expectoración, falta de aire al esfuerzo o bronquitis repetidas',
+            'Intentos previos de dejarlo seguidos de recaída por estrés, hábitos sociales o síndrome de abstinencia',
+            'Asma, EPOC, apnea del sueño, enfermedad cardiovascular o cirugía próxima en la que dejar de fumar es clave'
+          ],
+          diagNews: 'Evaluar el grado de dependencia, las situaciones desencadenantes y la función respiratoria permite diseñar un plan realista y a medida.',
+          txNews: 'La terapia sustitutiva con nicotina combinada o los fármacos específicos con receta alivian los síntomas de abstinencia y multiplican las probabilidades de éxito a largo plazo.',
+          tips: [
+            'Ten preparadas alternativas prácticas para gestionar el estrés o el deseo intenso en los momentos clave',
+            'Mantente bien hidratado con agua y acompaña el proceso con caminatas diarias y rutinas activas',
+            'No consideres un tropiezo como un fracaso: cada intento te acerca al éxito definitivo'
+          ]
         }
       }
     ];
@@ -1485,21 +2093,37 @@
     /**
      * Bascule instantanément entre Français (LTR) et Arabe (RTL).
      */
+    
+    const SUPPORTED_LANGS = ['fr', 'ar', 'en', 'es'];
+
+    function setLanguage(lang) {
+      if (!SUPPORTED_LANGS.includes(lang)) return;
+      currentLang = lang;
+      applyLanguage();
+    }
+
     function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+      const nextIdx = (SUPPORTED_LANGS.indexOf(currentLang) + 1) % SUPPORTED_LANGS.length;
+      currentLang = SUPPORTED_LANGS[nextIdx];
       applyLanguage();
     }
 
     function applyLanguage() {
       const htmlEl = document.documentElement;
-      const dict = UI_TEXT[currentLang];
+      const dict = UI_TEXT[currentLang] || UI_TEXT.fr;
 
       htmlEl.lang = currentLang;
       htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.title = dict.page_title;
 
-      const toggleLabel = document.getElementById('lang-toggle-label');
-      if (toggleLabel) toggleLabel.textContent = dict.lang_toggle_label;
+      SUPPORTED_LANGS.forEach((code) => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (!btn) return;
+        const active = code === currentLang;
+        btn.className = active
+          ? 'lang-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-brand-azure text-white shadow-2xs transition cursor-pointer'
+          : 'lang-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-brand-text hover:bg-sky-100/70 transition cursor-pointer';
+      });
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
