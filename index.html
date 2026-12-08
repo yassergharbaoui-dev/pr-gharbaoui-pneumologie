@@ -469,12 +469,11 @@
 
                   <div>
                     <label for="rdv-age" class="block text-sm font-bold text-brand-text mb-1.5" data-i18n="label_age">
-                      Âge / Adulte ou Enfant *
+                      Âge / Adulte ou Enfant 
                     </label>
                     <input
                       id="rdv-age"
                       type="text"
-                      required
                       class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-azure bg-brand-soft focus:bg-white focus:outline-none text-base"
                     />
                   </div>
@@ -494,15 +493,42 @@
                 </div>
 
                 <!-- Créneau souhaité -->
-                <div>
+               <div>
+            <label for="rdv-date" class="block text-sm font-bold text-brand-text mb-1.5">
+              Date souhaitée
+            </label>
+            <input
+              id="rdv-date"
+              type="date"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-brand-border bg-white text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary"
+            />
+          </div> <div>
                   <label for="rdv-slot" class="block text-sm font-bold text-brand-text mb-1.5" data-i18n="label_slot">
                     Créneau souhaité (jours / moment / urgence relative)
                   </label>
-                  <input
-                    id="rdv-slot"
-                    type="text"
-                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-azure bg-brand-soft focus:bg-white focus:outline-none text-base"
-                  />
+                  <select
+              id="rdv-slot"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-brand-border bg-white text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary"
+            >
+              <option value="">-- Choisir un créneau (30 min) --</option>
+              <option value="09:00 - 09:30">09:00 - 09:30</option>
+              <option value="09:30 - 10:00">09:30 - 10:00</option>
+              <option value="10:00 - 10:30">10:00 - 10:30</option>
+              <option value="10:30 - 11:00">10:30 - 11:00</option>
+              <option value="11:00 - 11:30">11:00 - 11:30</option>
+              <option value="11:30 - 12:00">11:30 - 12:00</option>
+              <option value="14:00 - 14:30">14:00 - 14:30</option>
+              <option value="14:30 - 15:00">14:30 - 15:00</option>
+              <option value="15:00 - 15:30">15:00 - 15:30</option>
+              <option value="15:30 - 16:00">15:30 - 16:00</option>
+              <option value="16:00 - 16:30">16:00 - 16:30</option>
+              <option value="16:30 - 17:00">16:30 - 17:00</option>
+              <option value="17:00 - 17:30">17:00 - 17:30</option>
+              <option value="17:30 - 18:00">17:30 - 18:00</option>
+              <option value="18:00 - 18:30">18:00 - 18:30</option>
+            </select>
                 </div>
 
                 <!-- Boutons d'envoi direct WhatsApp + Appel -->
@@ -516,7 +542,14 @@
                     </svg>
                     <span data-i18n="submit_wa_btn">Envoyer ma demande sur WhatsApp au Pr Gharbaoui</span>
                   </button>
-
+<button
+              type="button"
+              onclick="sendAppointmentEmail()"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-brand-border bg-white hover:bg-slate-50 text-brand-text font-bold transition"
+style="background-color: #dc2626; color: #ffffff;"
+              >
+              <span>Envoyer la demande par E-mail</span>
+            </button>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <a
                       href="tel:0668112746"
@@ -2367,35 +2400,59 @@ en: {
 
       const blocks = [
         {
-          heading: isAr ? "1. ما هي هذه الحالة؟" : "1. Qu'est-ce que c'est ?",
+          heading: ({
+            fr: "1. Qu'est-ce que c'est ?",
+            ar: "1. ما هي هذه الحالة؟",
+            en: "1. What is it?",
+            es: "1. ¿Qué es?"
+          })[currentLang] || "1. Qu'est-ce que c'est ?",
           border: 'border-sky-200 bg-sky-50/40',
           titleColor: 'text-sky-900',
           text: content.whatIsIt
         },
         {
-          heading: isAr ? "2. العلامات المنبهة ومتى تستشير؟" : "2. Signes d'alerte & quand consulter",
-          border: 'border-rose-200 bg-rose-50/40',
+heading: ({
+            fr: "2. Signes d'alerte & quand consulter",
+            ar: "2. العلامات المنبهة ومتى تستشير؟",
+            en: "2. Red flags & when to consult",
+            es: "2. Signos de alerta y cuándo consultar"
+          })[currentLang] || "2. Signes d'alerte & quand consulter",          border: 'border-rose-200 bg-rose-50/40',
           titleColor: 'text-rose-900',
           bullets: content.alerts
         },
         {
-          heading: isAr ? "3. المستجدات الحديثة في التشخيص" : "3. Nouveautés diagnostiques",
+          heading: ({
+            fr: "3. Nouveautés diagnostiques",
+            ar: "3. المستجدات الحديثة في التشخيص",
+            en: "3. Diagnostic advances",
+            es: "3. Novedades diagnósticas"
+          })[currentLang] || "3. Nouveautés diagnostiques",
           border: 'border-amber-200 bg-amber-50/40',
           titleColor: 'text-amber-900',
           text: content.diagNews
         },
         {
-          heading: isAr ? "4. المستجدات الحديثة في العلاج" : "4. Nouveautés thérapeutiques",
+          heading: ({
+            fr: "4. Nouveautés thérapeutiques",
+            ar: "4. المستجدات الحديثة في العلاج",
+            en: "4. Treatment advances",
+            es: "4. Novedades terapéuticas"
+          })[currentLang] || "4. Nouveautés thérapeutiques",
           border: 'border-emerald-200 bg-emerald-50/40',
           titleColor: 'text-emerald-900',
           text: content.txNews
         },
         {
-          heading: isAr ? "5. نصائح عملية للحياة اليومية" : "5. Conseils pratiques au quotidien",
-          border: 'border-orange-200 bg-orange-50/40',
-          titleColor: 'text-orange-900',
-          bullets: content.tips
-        }
+            heading: ({
+              fr: "5. Conseils pratiques au quotidien",
+              ar: "5. نصائح عملية للحياة اليومية",
+              en: "5. Practical advice for daily life",
+              es: "5. Consejos prácticos para la vida cotidiana"
+            })[currentLang] || "5. Conseils pratiques au quotidien",
+            border: 'border-orange-200 bg-orange-50/40',
+            titleColor: 'text-orange-900',
+            bullets: content.tips
+          }
       ];
 
       bodyEl.innerHTML = '';
@@ -2478,7 +2535,36 @@ en: {
         }
       }
     }
+function sendAppointmentEmail() {
+          const emailRecipient = 'yassergharbaoui@gmail.com';
+          const statusRadio = document.querySelector('input[name="rdv-status"]:checked');
+          const isReturning = statusRadio && statusRadio.value === 'returning';
+          const statusLabel = isReturning ? 'Ancien patient' : 'Nouveau patient';
+          const name = document.getElementById('rdv-name')?.value.trim() || '';
+          const age = document.getElementById('rdv-age')?.value.trim() || '';
+          const reason = document.getElementById('rdv-reason')?.value.trim() || '';
+          const dateInput = document.getElementById('rdv-date');
+          const formattedDate = dateInput && dateInput.value
+            ? dateInput.value.split('-').reverse().join('/')
+            : '';
+          const slot = document.getElementById('rdv-slot')?.value || '';
 
+          const subject = encodeURIComponent(`Demande de rendez-vous — ${name || 'Patient'}`);
+          const bodyLines = [
+            'Bonjour Pr Yasser Gharbaoui,',
+            'Je souhaite prendre rendez-vous au cabinet.',
+            `• Statut : ${statusLabel}`,
+            name ? `• Patient : ${name}` : '',
+            age ? `• Âge / Profil : ${age}` : '',
+            reason ? `• Motif : ${reason}` : '',
+            formattedDate ? `• Date souhaitée : ${formattedDate}` : '',
+            slot ? `• Créneau souhaité : ${slot}` : '',
+            'Merci par avance pour votre confirmation.'
+          ].filter(Boolean).join('\n');
+
+          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailRecipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        }
     /**
      * Génère automatiquement le message WhatsApp structuré (FR ou AR) et ouvre WhatsApp directement vers le 06 68 11 27 46.
      */
@@ -2492,7 +2578,10 @@ en: {
       const age = document.getElementById('rdv-age').value.trim();
       const reason = document.getElementById('rdv-reason').value;
       const slot = document.getElementById('rdv-slot').value.trim();
-
+const dateInput = document.getElementById('rdv-date');
+          const formattedDate = dateInput && dateInput.value
+            ? dateInput.value.split('-').reverse().join('/')
+            : '';
       let message = '';
       if (currentLang === 'ar') {
         const statusLabel = isReturning ? 'مريض سابق (متابعة)' : 'مريض جديد';
@@ -2515,6 +2604,7 @@ en: {
           `• Patient : ${name}`,
           `• Âge / Profil : ${age}`,
           `• Motif : ${reason}`,
+          
           slot ? `• Créneau souhaité : ${slot}` : null,
           "Merci par avance pour votre confirmation selon votre agenda."
         ].filter(Boolean).join("\n");
