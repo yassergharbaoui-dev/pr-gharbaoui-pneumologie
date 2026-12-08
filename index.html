@@ -782,18 +782,30 @@ style="background-color: #dc2626; color: #ffffff;"
     </div>
   </div>
 
-  <!-- BOUTON FLOTTANT WHATSAPP PERMANENT (BAS D'ÉCRAN) -->
-  <a
-    href="#rendez-vous"
-    class="no-print fixed bottom-5 end-5 z-40 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-sm sm:text-base shadow-xl border-2 border-white transition transform hover:scale-105"
-    aria-label="Prendre rendez-vous sur WhatsApp avec le Pr Gharbaoui"
-  >
-    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.934 9.934 0 004.847 1.25h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.274c-.246.693-1.434 1.325-1.988 1.409-.508.076-1.152.108-1.859-.117-.429-.136-.979-.318-1.685-.623-2.966-1.281-4.903-4.268-5.051-4.465-.148-.197-1.207-1.606-1.207-3.063 0-1.457.763-2.173 1.034-2.469.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.049.911 2.197.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.641-.074.173-.197.74-.862.937-1.158.197-.296.394-.247.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.124.074.715-.172 1.408z" />
-    </svg>
-    <span data-i18n="floating_wa_btn">RDV WhatsApp</span>
-  </a>
+ <!-- BOUTONS FLOTTANTS PERMANENTS WHATSAPP & EMAIL (BAS D'ÉCRAN) -->
+  <div class="no-print fixed bottom-5 end-5 z-40 flex flex-col items-end gap-2.5">
+    <a
+      href="#rendez-vous"
+      class="inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-sm sm:text-base shadow-xl border-2 border-white transition transform hover:scale-105"
+      aria-label="Prendre rendez-vous sur WhatsApp avec le Pr Gharbaoui"
+    >
+      <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.934 9.934 0 004.847 1.25h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.274c-.246.693-1.434 1.325-1.988 1.409-.508.076-1.152.108-1.859-.117-.429-.136-.979-.318-1.685-.623-2.966-1.281-4.903-4.268-5.051-4.465-.148-.197-1.207-1.606-1.207-3.063 0-1.457.763-2.173 1.034-2.469.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.049.911 2.197.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.641-.074.173-.197.74-.862.937-1.158.197-.296.394-.247.665-.148.271.099 1.725.813 2.021.961.296.148.493.222.567.345.074.124.074.715-.172 1.408z" />
+      </svg>
+      <span data-i18n="floating_wa_btn">RDV WhatsApp</span>
+    </a>
 
+    <a
+      href="#rendez-vous"
+      class="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm sm:text-base shadow-xl border-2 border-white transition transform hover:scale-105"
+      aria-label="Prendre rendez-vous par e-mail avec le Pr Gharbaoui"
+    >
+      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+      <span data-i18n="floating_mail_btn">RDV Email</span>
+    </a>
+  </div>
   <!-- PIED DE PAGE -->
   <footer class="bg-brand-soft border-t border-brand-border pt-10 pb-24">
     <div class="h-1 w-full joy-ribbon mb-8"></div>
@@ -2607,7 +2619,7 @@ function sendAppointmentEmail() {
             : '';
           const slot = document.getElementById('rdv-slot')?.value || '';
 
-          const subject = encodeURIComponent(`Demande de rendez-vous — ${name || 'Patient'}`);
+          const rawSubject = `Demande de rendez-vous — ${name || 'Patient'}`;
           const bodyLines = [
             'Bonjour Pr Yasser Gharbaoui,',
             'Je souhaite prendre rendez-vous au cabinet.',
@@ -2618,12 +2630,21 @@ function sendAppointmentEmail() {
             formattedDate ? `• Date souhaitée : ${formattedDate}` : '',
             slot ? `• Créneau souhaité : ${slot}` : '',
             'Merci par avance pour votre confirmation.'
-          ].filter(Boolean).join('\n');
+          ].filter(Boolean);
 
-          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailRecipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-        }
-    /**
+          const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+          if (isMobile) {
+            const mailtoBody = encodeURIComponent(bodyLines.join('\r\n'));
+            const mailtoUrl = `mailto:${emailRecipient}?subject=${encodeURIComponent(rawSubject)}&body=${mailtoBody}`;
+            window.location.href = mailtoUrl;
+            return;
+          }
+
+          const encodedBody = encodeURIComponent(bodyLines.join('\n'));
+          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailRecipient)}&su=${encodeURIComponent(rawSubject)}&body=${encodedBody}`;
+          window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        }    /**
      * Génère automatiquement le message WhatsApp structuré (FR ou AR) et ouvre WhatsApp directement vers le 06 68 11 27 46.
      */
     function sendToProfessorWhatsApp(event) {
