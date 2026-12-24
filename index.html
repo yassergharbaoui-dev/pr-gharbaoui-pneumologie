@@ -2267,6 +2267,8 @@ en: {
     function populateAgeSelect(selectEl, placeholderText) {
   if (!selectEl) return;
   const currentValue = selectEl.value;
+  const lang = (document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
+
   selectEl.innerHTML = '';
 
   const placeholderOpt = document.createElement('option');
@@ -2279,7 +2281,17 @@ en: {
   for (let age = 1; age <= 100; age++) {
     const opt = document.createElement('option');
     opt.value = String(age);
-    opt.textContent = age === 1 ? '1 an' : `${age} ans`;
+
+    if (lang === 'en') {
+      opt.textContent = age === 1 ? '1 year' : `${age} years`;
+    } else if (lang === 'es') {
+      opt.textContent = age === 1 ? '1 año' : `${age} años`;
+    } else if (lang === 'ar') {
+      opt.textContent = age === 1 ? 'سنة واحدة' : `${age} سنوات`;
+    } else {
+      opt.textContent = age === 1 ? '1 an' : `${age} ans`;
+    }
+
     if (String(age) === currentValue) opt.selected = true;
     selectEl.appendChild(opt);
   }
