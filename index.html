@@ -2650,9 +2650,10 @@ function sendAppointmentEmail() {
           const age = document.getElementById('rdv-age')?.value.trim() || '';
           const reason = document.getElementById('rdv-reason')?.value.trim() || '';
           const dateInput = document.getElementById('rdv-date');
-          const formattedDate = dateInput && dateInput.value
-            ? dateInput.value.split('-').reverse().join('/')
-            : '';
+const rawDate = dateInput ? dateInput.value.trim() : '';
+const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+  ? rawDate.split('-').reverse().join('/')
+  : rawDate;
           const slot = document.getElementById('rdv-slot')?.value || '';
 
           const rawSubject = `Demande de rendez-vous — ${name || 'Patient'}`;
@@ -2694,9 +2695,10 @@ function sendAppointmentEmail() {
       const reason = document.getElementById('rdv-reason').value;
       const slot = document.getElementById('rdv-slot').value.trim();
 const dateInput = document.getElementById('rdv-date');
-          const formattedDate = dateInput && dateInput.value
-            ? dateInput.value.split('-').reverse().join('/')
-            : '';
+const rawDate = dateInput ? dateInput.value.trim() : '';
+const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+  ? rawDate.split('-').reverse().join('/')
+  : rawDate;
       let message = '';
       if (currentLang === 'ar') {
         const statusLabel = isReturning ? 'مريض سابق (متابعة)' : 'مريض جديد';
