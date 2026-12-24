@@ -2244,7 +2244,7 @@ en: {
       if (rdvName) rdvName.placeholder = dict.placeholder_name;
 
       const rdvAge = document.getElementById('rdv-age');
-      if (rdvAge) rdvAge.placeholder = dict.placeholder_age;
+     if (rdvAge) populateAgeSelect(rdvAge, dict.placeholder_age);
 
       const rdvSlot = document.getElementById('rdv-slot');
       if (rdvSlot) rdvSlot.placeholder = dict.placeholder_slot;
@@ -2262,6 +2262,26 @@ en: {
     /**
      * Met à jour les motifs de consultation dans le formulaire WhatsApp.
      */
+    function populateAgeSelect(selectEl, placeholderText) {
+  if (!selectEl) return;
+  const currentValue = selectEl.value;
+  selectEl.innerHTML = '';
+
+  const placeholderOpt = document.createElement('option');
+  placeholderOpt.value = '';
+  placeholderOpt.disabled = true;
+  placeholderOpt.selected = !currentValue;
+  placeholderOpt.textContent = placeholderText || 'Choisir un âge';
+  selectEl.appendChild(placeholderOpt);
+
+  for (let age = 1; age <= 100; age++) {
+    const opt = document.createElement('option');
+    opt.value = String(age);
+    opt.textContent = age === 1 ? '1 an' : `${age} ans`;
+    if (String(age) === currentValue) opt.selected = true;
+    selectEl.appendChild(opt);
+  }
+}
     function populateReasonSelect(reasons) {
       const select = document.getElementById('rdv-reason');
       if (!select) return;
